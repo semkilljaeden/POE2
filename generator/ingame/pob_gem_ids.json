@@ -1,0 +1,410 @@
+{
+ "Glacial Cascade": [
+  [
+   "Metadata/Items/Gems/SkillGemGlacialCascade",
+   "Metadata/Items/Gems/SkillGemGlacialCascade",
+   "GlacialCascade",
+   "Attack"
+  ]
+ ],
+ "Frost Bomb": [
+  [
+   "Metadata/Items/Gems/SkillGemFrostBomb",
+   "Metadata/Items/Gems/SkillGemFrostBomb",
+   "FrostBomb",
+   "Spell"
+  ]
+ ],
+ "Frozen Locus": [
+  [
+   "Metadata/Items/Gems/SkillGemFrozenLocus",
+   "Metadata/Items/Gem/SkillGemFrozenLocus",
+   "FrozenLocus",
+   "Attack"
+  ]
+ ],
+ "Killing Palm": [
+  [
+   "Metadata/Items/Gems/SkillGemKillingPalm",
+   "Metadata/Items/Gems/SkillGemKillingPalm",
+   "KillingPalm",
+   "Attack"
+  ]
+ ],
+ "Shield Wall": [
+  [
+   "Metadata/Items/Gems/SkillGemShieldWall",
+   "Metadata/Items/Gem/SkillGemShieldWall",
+   "ShieldWall",
+   "Attack"
+  ]
+ ],
+ "Infernal Cry": [
+  [
+   "Metadata/Items/Gems/SkillGemInfernallCry",
+   "Metadata/Items/Gems/SkillGemInfernalCry",
+   "InfernallCry",
+   "Warcry"
+  ]
+ ],
+ "Fortifying Cry": [
+  [
+   "Metadata/Items/Gems/SkillGemFortifyingCry",
+   "Metadata/Items/Gem/SkillGemFortifyingCry",
+   "FortifyingCry",
+   "Warcry"
+  ]
+ ],
+ "Shockwave Totem": [
+  [
+   "Metadata/Items/Gems/SkillGemShockwaveTotem",
+   "Metadata/Items/Gems/SkillGemShockwaveTotem",
+   "ShockwaveTotem",
+   "Attack"
+  ]
+ ],
+ "Shield Charge": [
+  [
+   "Metadata/Items/Gems/SkillGemShieldCharge",
+   "Metadata/Items/Gems/SkillGemShieldCharge",
+   "ShieldCharge",
+   "Attack"
+  ]
+ ],
+ "Leap Slam": [
+  [
+   "Metadata/Items/Gems/SkillGemLeapSlam",
+   "Metadata/Items/Gems/SkillGemLeapSlam",
+   "LeapSlam",
+   "Attack"
+  ]
+ ],
+ "Thunderous Leap": [
+  [
+   "Metadata/Items/Gems/SkillGemThunderousLeap",
+   "Metadata/Items/Gem/SkillGemThunderousLeap",
+   "ThunderousLeap",
+   "Attack"
+  ]
+ ],
+ "Pounce": [
+  [
+   "Metadata/Items/Gems/SkillGemWolfPounce",
+   "Metadata/Items/Gems/SkillGemWolfPounce",
+   "WolfPounce",
+   "Attack"
+  ]
+ ],
+ "Ferocious Roar": [
+  [
+   "Metadata/Items/Gems/SkillGemFerociousRoar",
+   "Metadata/Items/Gems/SkillGemFerociousRoar",
+   "FerociousRoar",
+   "Warcry"
+  ]
+ ],
+ "Herald of Ice": [
+  [
+   "Metadata/Items/Gems/SkillGemHeraldOfIce",
+   "Metadata/Items/Gems/SkillGemHeraldOfIce",
+   "HeraldOfIce",
+   "Buff"
+  ]
+ ],
+ "Herald of Ash": [
+  [
+   "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+   "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+   "HeraldOfAsh",
+   "Buff"
+  ]
+ ],
+ "Hollow Form": [
+  [
+   "Metadata/Items/Gems/SkillGemHollowForm",
+   "Metadata/Items/Gem/SkillGemAscendancyHollowForm",
+   "HollowForm",
+   "Attack"
+  ]
+ ],
+ "Hollow Focus": [
+  [
+   "Metadata/Items/Gems/SkillGemHollowFocus",
+   "Metadata/Items/Gem/SkillGemAscendancyHollowFocus",
+   "HollowFocus",
+   "Attack"
+  ]
+ ],
+ "Hollow Resonance": [
+  [
+   "Metadata/Items/Gems/SkillGemHollowResonance",
+   "Metadata/Items/Gem/SkillGemAscendancyHollowResonance",
+   "HollowResonance",
+   "Attack"
+  ]
+ ],
+ "Scavenged Plating": [
+  [
+   "Metadata/Items/Gems/SkillGemScavengedPlating",
+   "Metadata/Items/Gem/SkillGemScavengedPlating",
+   "ScavengedPlating",
+   "Buff"
+  ]
+ ],
+ "War Banner": [
+  [
+   "Metadata/Items/Gems/SkillGemWarBanner",
+   "Metadata/Items/Gem/SkillGemWarBanner",
+   "WarBanner",
+   "Banner"
+  ]
+ ],
+ "Wind Dancer": [
+  [
+   "Metadata/Items/Gems/SkillGemWindDancer",
+   "Metadata/Items/Gem/SkillGemWindDancer",
+   "WindDancer",
+   "Buff"
+  ]
+ ],
+ "Freezing Mark": [
+  [
+   "Metadata/Items/Gems/SkillGemFreezingMark",
+   "Metadata/Items/Gem/SkillGemFreezingMark",
+   "FreezingMark",
+   "Mark"
+  ]
+ ],
+ "Contagion": [
+  [
+   "Metadata/Items/Gems/SkillGemContagion",
+   "Metadata/Items/Gems/SkillGemContagion",
+   "Contagion",
+   "Spell"
+  ]
+ ],
+ "Essence Drain": [
+  [
+   "Metadata/Items/Gems/SkillGemEssenceDrain",
+   "Metadata/Items/Gems/SkillGemEssenceDrain",
+   "EssenceDrain",
+   "Spell"
+  ]
+ ],
+ "Cast on Critical": [
+  [
+   "Metadata/Items/Gems/SkillGemCastOnCriticalStrike",
+   "Metadata/Items/Gems/SkillGemCastOnCritical",
+   "CastOnCriticalStrike",
+   "Buff"
+  ]
+ ],
+ "Elemental Armament I": [
+  [
+   "Metadata/Items/Gems/SkillGemElementalArmamentSupport",
+   "Metadata/Items/Gems/SupportGemPrimalArmament",
+   "ElementalArmamentSupport",
+   "Support"
+  ]
+ ],
+ "Elemental Armament II": [
+  [
+   "Metadata/Items/Gems/SkillGemElementalArmamentSupportTwo",
+   "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+   "ElementalArmamentSupportTwo",
+   "Support"
+  ]
+ ],
+ "Concentrated Area": [
+  [
+   "Metadata/Items/Gems/SkillGemConcentratedAreaSupport",
+   "Metadata/Items/Gems/SupportGemConcentratedEffect",
+   "ConcentratedAreaSupport",
+   "Support"
+  ]
+ ],
+ "Magnified Area I": [
+  [
+   "Metadata/Items/Gems/SkillGemMagnifiedAreaSupport",
+   "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+   "MagnifiedAreaSupport",
+   "Support"
+  ]
+ ],
+ "Magnified Area II": [
+  [
+   "Metadata/Items/Gems/SkillGemMagnifiedAreaSupportTwo",
+   "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+   "MagnifiedAreaSupportTwo",
+   "Support"
+  ]
+ ],
+ "Rage I": [
+  [
+   "Metadata/Items/Gems/SkillGemRageSupport",
+   "Metadata/Items/Gems/SupportGemRage",
+   "RageSupport",
+   "Support"
+  ]
+ ],
+ "Ice Bite I": [
+  [
+   "Metadata/Items/Gems/SkillGemIceBiteSupport",
+   "Metadata/Items/Gems/SupportGemIceBite",
+   "IceBiteSupport",
+   "Support"
+  ]
+ ],
+ "Cold Attunement": [
+  [
+   "Metadata/Items/Gems/SkillGemAddedColdDamageSupport",
+   "Metadata/Items/Gems/SupportGemColdInfusion",
+   "AddedColdDamageSupport",
+   "Support"
+  ]
+ ],
+ "Fire Attunement": [
+  [
+   "Metadata/Items/Gems/SkillGemAddedFireDamageSupport",
+   "Metadata/Items/Gems/SupportGemFireInfusion",
+   "AddedFireDamageSupport",
+   "Support"
+  ]
+ ],
+ "Rapid Attacks I": [
+  [
+   "Metadata/Items/Gems/SkillGemRapidAttacksSupport",
+   "Metadata/Items/Gems/SupportGemMartialTempo",
+   "RapidAttacksSupport",
+   "Support"
+  ]
+ ],
+ "Rapid Attacks II": [
+  [
+   "Metadata/Items/Gems/SkillGemRapidAttacksSupportTwo",
+   "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+   "RapidAttacksSupportTwo",
+   "Support"
+  ]
+ ],
+ "Tireless": [
+  [
+   "Metadata/Items/Gems/SkillGemTirelessSupport",
+   "Metadata/Items/Gem/SupportGemTireless",
+   "TirelessSupport",
+   "Support"
+  ]
+ ],
+ "Raging Cry": [
+  [
+   "Metadata/Items/Gems/SkillGemRagingCrySupport",
+   "Metadata/Items/Gem/SupportGemRagingCry",
+   "RagingCrySupport",
+   "Support"
+  ]
+ ],
+ "Urgent Totems I": [
+  [
+   "Metadata/Items/Gems/SkillGemUrgentTotemsSupport",
+   "Metadata/Items/Gem/SupportGemAncestralUrgency",
+   "UrgentTotemsSupport",
+   "Support"
+  ]
+ ],
+ "Mark of Siphoning": [
+  [
+   "Metadata/Items/Gems/SkillGemMarkOfSiphoningSupport",
+   "Metadata/Items/Gems/SupportGemMarkOfSiphoning",
+   "MarkOfSiphoningSupport",
+   "Support"
+  ]
+ ],
+ "Mark for Death": [
+  [
+   "Metadata/Items/Gems/SkillGemMarkForDeathSupport",
+   "Metadata/Items/Gem/SupportGemSingleOut",
+   "MarkForDeathSupport",
+   "Support"
+  ]
+ ],
+ "Brutality II": [
+  [
+   "Metadata/Items/Gems/SkillGemBrutalitySupportTwo",
+   "Metadata/Items/Gems/SupportGemBrutalityTwo",
+   "BrutalitySupportTwo",
+   "Support"
+  ]
+ ],
+ "Enraged Warcry I": [
+  [
+   "Metadata/Items/Gems/SkillGemEnragedWarcrySupport",
+   "Metadata/Items/Gems/SupportGemEnragedWarcry",
+   "EnragedWarcrySupport",
+   "Support"
+  ]
+ ],
+ "Potent Exposure": [
+  [
+   "Metadata/Items/Gems/SkillGemPotentExposureSupport",
+   "Metadata/Items/Gem/SupportGemStripAway",
+   "PotentExposureSupport",
+   "Support"
+  ]
+ ],
+ "Fortress I": [
+  [
+   "Metadata/Items/Gems/SkillGemWallFortress",
+   "Metadata/Items/Gems/SupportGemFortress",
+   "WallFortress",
+   "Support"
+  ]
+ ],
+ "Prolonged Duration II": [
+  [
+   "Metadata/Items/Gems/SkillGemProlongedDurationSupportTwo",
+   "Metadata/Items/Gems/SupportGemPersistenceTwo",
+   "ProlongedDurationSupportTwo",
+   "Support"
+  ]
+ ],
+ "Longshot I": [
+  [
+   "Metadata/Items/Gems/SkillGemFarCombatSupport",
+   "Metadata/Items/Gems/SupportGemLongshot",
+   "FarCombatSupport",
+   "Support"
+  ]
+ ],
+ "Cooldown Recovery I": [
+  [
+   "Metadata/Items/Gems/SkillGemCooldownRecoverySupport",
+   "Metadata/Items/Gems/SupportGemIngenuity",
+   "CooldownRecoverySupport",
+   "Support"
+  ]
+ ],
+ "Close Combat I": [
+  [
+   "Metadata/Items/Gems/SkillGemCloseCombatSupport",
+   "Metadata/Items/Gems/SupportGemCloseCombat",
+   "CloseCombatSupport",
+   "Support"
+  ]
+ ],
+ "Freeze": [
+  [
+   "Metadata/Items/Gems/SkillGemFreezeSupport",
+   "Metadata/Items/Gems/SupportGemGlaciation",
+   "FreezeSupport",
+   "Support"
+  ]
+ ],
+ "Ancestral Call I": [
+  [
+   "Metadata/Items/Gems/SkillGemAncestralCallSupport",
+   "Metadata/Items/Gem/SupportGemAncestralCall",
+   "AncestralCallSupport",
+   "Support"
+  ]
+ ]
+}
