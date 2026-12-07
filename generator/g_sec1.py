@@ -4,6 +4,16 @@ from g_core import fmt, esc, chip, nchip, node
 from g_html import callout, ul, ol, p, setup, table, bars, figure
 import g_zones as Z
 import g_plan as P
+from urllib.parse import quote
+
+# public address of the guide (GitHub Pages); the .build download links point there so that they also work
+# from a copy of the page saved on disk
+SITE = 'https://semkilljaeden.github.io/POE2/'
+
+
+def build_link(suffix):
+    name = '武圣_冰刺转盾墙_28级' + suffix + '.build'
+    return '<a class="dl" href="' + SITE + 'build-planner/' + quote(name) + '" download="' + name + '">' + name + '</a>'
 
 
 def timeline():
@@ -43,7 +53,12 @@ def sec_overview():
         '<b>墙要自己震碎才疼。</b>被你的战吼、猛击（包括震波图腾的砸地）或重盾冲锋震碎的墙伤害翻倍；所以手法永远是“先立墙，再碎”。',
         '<b>为什么是 28 级而不是 22 级。</b>盾墙 22 级就能学，但 28 级才有壁垒塔盾、8 级宝石和锯齿刀锋，墙的单段伤害大约是 22 级硬转的两倍；22–27 级冰刺完全够用。大K 本人在这期视频里就是 28 级转的。想提前转的条件见“为什么 28 级才转”。',
     ]) + '</div></div>')
-    h.append(callout('tip', '同一套加点和技能还做成了游戏内 Build Planner 能读的文件，和本页放在同一个文件夹。<b>武圣_冰刺转盾墙_28级_全树.build</b> 把整棵天赋树一次显示出来，每个点的悬停备注第一行写着它是第几点：手上有几个天赋点，就点到第几号，不跟等级走。<b>武圣_冰刺转盾墙_28级_含Meta宝石.build</b> 则是按角色等级一级一级地显示。把文件复制到“文档 → My Games → Path of Exile 2 → BuildPlanner”文件夹，游戏里打开天赋树，点左上角的 Build Planner 图标就能选到。这个格式官方标注为实验性；文件做过离线校验，按等级显示的那一版已在游戏里加载成功。', '配套的游戏内文件'))
+    h.append(callout('tip', '同一套加点和技能还做成了游戏内 Build Planner 能读的文件，点文件名就能下载：' + ul([
+        build_link('_全树') + '：整棵天赋树一次显示出来，每个点的悬停备注第一行写着它是第几点。手上有几个天赋点，就点到第几号，不跟等级走。',
+        build_link('_含Meta宝石') + '：按角色等级一级一级地显示加点。',
+        build_link('') + '：也是按等级显示，但去掉了 Meta 宝石（官方的格式说明写着暂不支持 Meta 宝石）；上面的文件读不出来时用它。',
+        build_link('_全树_无升华字段') + ' 和 ' + build_link('_含Meta宝石_无升华字段') + '：备用版，去掉了文件里的“升华”字段；还没升华的角色如果显示不正常，换它们试试。',
+    ], 'dl') + '把下载的文件复制到“文档 → My Games → Path of Exile 2 → BuildPlanner”文件夹（直接放在里面，不要再套子文件夹），游戏里打开天赋树，点左上角的 Build Planner 图标就能选到。这个格式官方标注为实验性；文件做过离线校验，按等级显示的那一版已在游戏里加载成功。', '配套的游戏内文件'))
     h.append(callout('warn', '本文数据对应 <b>0.5.5</b>。1.0 正式版定在 12 月 11 日上线，官方已预告天赋树大改、并新增暗影刺客等职业。'
                              '上线后技能数值、天赋位置、赛季奖励都可能变，文中凡是写着“赛季奖励”的东西都只属于当前赛季。', '版本'))
     return ''.join(h)

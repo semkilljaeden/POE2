@@ -74,6 +74,7 @@ body.n-cn .zc::before{content:""}
 .co-tip{--c:var(--good)}.co-warn{--c:var(--warn)}.co-crit{--c:var(--crit)}
 .co-warn .co-i{color:#191919}
 .co-l{margin-right:4px}
+.co ul.dl{margin:6px 0;padding-left:20px}.co ul.dl li{margin:3px 0}a.dl{font-weight:600;overflow-wrap:anywhere}
 .setup{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:2px 16px 10px}
 .setup-t{font-weight:700;padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .setup-r{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4px 18px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:center}
@@ -406,7 +407,7 @@ window.addEventListener('load',function(){
         if m:
             secs[m.group(1)] = part
     # sentences that only make sense on the web page (hover, page controls) are reworded for the pictures
-    WEB_ONLY = (('和本页放在同一个文件夹', '和网页版攻略放在同一个文件夹'),
+    WEB_ONLY = (('点文件名就能下载：', '在网页版攻略（semkilljaeden.github.io/POE2）里点文件名就能下载：'),
                 ('页面顶部可以切换只看其中一种。鼠标停在技能、辅助宝石和升华天赋的名字上会显示介绍。', '技能、辅助宝石和升华天赋的介绍见最后的附录。'),
                 ('鼠标悬停在技能和辅助宝石上出现的介绍：', '附录里技能和辅助宝石的介绍：'),
                 ('离线打开本页时图标不显示，文字不受影响', '网页版离线打开时图标不显示，文字不受影响'))
