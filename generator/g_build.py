@@ -4,7 +4,7 @@ sys.path.insert(0, sys.argv[1])
 import g_core
 import g_zones
 import g_plan
-import g_sec1, g_sec2, g_sec3
+import g_sec1, g_sec2, g_sec3, g_sec4
 import g_tips
 
 probs, _ = g_plan.validate()
@@ -74,6 +74,26 @@ body.n-cn .zc::before{content:""}
 .co-tip{--c:var(--good)}.co-warn{--c:var(--warn)}.co-crit{--c:var(--crit)}
 .co-warn .co-i{color:#191919}
 .co-l{margin-right:4px}
+table.es td:first-child{white-space:nowrap;font-weight:600}
+.gcard{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:10px 16px 12px;background:var(--surface)}
+.gc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.gc-role{font-weight:600}
+.ph{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--base);border-radius:999px;padding:0 9px;white-space:nowrap;line-height:1.6}
+.ph-wall{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.ph-all{border-style:dashed}
+.gc-l{color:var(--ink2);font-size:.9em;margin:4px 0 2px}
+ol.gc-p{list-style:none;margin:8px 0 4px;padding:0}
+ol.gc-p>li{padding:5px 0;border-top:1px dashed var(--line)}
+.slot{display:inline-block;min-width:26px;text-align:center;font-size:11.5px;font-weight:700;border-radius:5px;border:1px solid var(--base);margin-right:8px;font-variant-numeric:tabular-nums}
+.slot-alt{border-style:dotted;font-weight:600}
+.req{color:var(--ink2);font-size:12.5px;margin-left:8px;white-space:nowrap}
+.srcb{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:8px;border:1px solid var(--base);color:var(--ink2);white-space:nowrap;line-height:1.55}
+.srcb.s-data{border-style:dashed}
+.gc-n{display:block;color:var(--ink2);font-size:.9em;margin:2px 0 0 36px}
+.gc-m{font-size:.92em;margin:6px 0 2px;padding-top:6px;border-top:1px dashed var(--line)}
+.gc-rec{border-top:1px solid var(--line);margin-top:8px;padding-top:7px;line-height:2}
+.gc-rec .lab{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;margin-bottom:2px}
+.gc-rec .chip{background:transparent;padding:0 6px}
+.chip.used{border-color:var(--ink2)}.chip.used::before{content:'✓';font-weight:700;font-size:.85em}
 .co ul.dl{margin:6px 0;padding-left:20px}.co ul.dl li{margin:3px 0}a.dl{font-weight:600;overflow-wrap:anywhere}
 .setup{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:2px 16px 10px}
 .setup-t{font-weight:700;padding:10px 0 8px;border-bottom:1px solid var(--line)}
@@ -206,6 +226,7 @@ SECTIONS = [
     ('s0', '速览', g_sec1.sec_overview),
     ('s1', '核心机制', g_sec1.sec_mech),
     ('s2', '为什么 28 级才转', g_sec1.sec_2228),
+    ('s15', '全期技能与辅助', g_sec4.sec_allgems),
     ('s3', '逐级总表', g_sec1.sec_levels),
     ('s4', '第一章', g_sec2.sec_act1),
     ('s5', '第二章前半', g_sec2.sec_act2),

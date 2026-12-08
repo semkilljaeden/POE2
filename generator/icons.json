@@ -125,5 +125,21 @@
  "Earthquake": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/BruteEarthquake.webp",
  "Mobility": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/MobilitySupportGem.webp",
  "Overabundance I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/IncreaseLimitSupportGem.webp",
- "Slim Mace": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace03.webp"
+ "Slim Mace": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace03.webp",
+ "Urgent Totems III": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.webp",
+ "Prolonged Duration I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/MoreDurationSupportGem.webp",
+ "Second Wind I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/SecondWindSupportGem.webp",
+ "Cannibalism I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CannibalismSupportGem.webp",
+ "Herbalism I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/HerbalismSupportGem.webp",
+ "Vitality I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/VitalitySupportGem.webp",
+ "Vanguard I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/GuardonStunSupportGem.webp",
+ "Stun I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/OverpowerSupportGem.webp",
+ "Opening Move": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/OpeningMoveSupportGem.webp",
+ "Rage II": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/RageSupportGem.webp",
+ "Heft": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/AddedHeftSupportGem.webp",
+ "Close Combat II": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CloseCombatSupportGem.webp",
+ "Brutality I": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp",
+ "Brutality III": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp",
+ "Greater Jeweller's Orb": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollSocketNumbers02.webp",
+ "Perfect Jeweller's Orb": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollSocketNumbers03.webp"
 }

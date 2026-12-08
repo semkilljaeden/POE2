@@ -17,6 +17,8 @@ POB = os.environ.get("POB2_SRC") or os.path.expanduser("~/.cache/poe2brain/pob2/
 sys.path.insert(0, S)
 import g_plan as P          # noqa: E402  (read-only import)
 import g_core as G          # noqa: E402
+import g_gems as GG         # noqa: E402  (whole-period skill table shared with the guide)
+import g_zones as Z         # noqa: E402
 
 NL = "\n"
 PREFIX = "武圣_冰刺转盾墙_28级"
@@ -398,6 +400,84 @@ def build_skills(include_meta):
     return out
 
 
+# ----------------------------------------------------------------------------- whole-period skills (no levels)
+def plain(text):
+    """Guide markup -> planner text: {{Name}} / {{s:Name}} become bilingual names, [[id]] passive names, tags dropped."""
+    def rep(m):
+        if m.group(2):
+            return NT(int(m.group(2)))
+        k = m.group(1)
+        if k[:2] in ("z:", "b:"):
+            return k[2:]
+        return T(k[2:] if k.startswith("s:") else k)
+    text = re.sub(r"\{\{([^{}]+)\}\}|\[\[(\d+)(?:\|s)?\]\]", rep, text)
+    return re.sub(r"</?b>", "", text)
+
+
+def sw_levels():
+    return "，".join("%d 级 %d" % (gl, Z.attr_req(gl, 100)) for gl in range(7, 14))
+
+
+def whole_use():
+    down = red("转盾墙时下掉") + "。"
+    return {
+        "Glacial Cascade": ["点出 " + NT(HOLLOW_PALM) + " 后脱掉长杖，空手继续用它；空手的基础伤害只看技能宝石的等级。", down],
+        "Frost Bomb": ["开怪第一手，打 Boss 全程续着。", down],
+        "Frozen Locus": ["贴脸放下冰晶，人会自动往后跳；再用冰刺的末端把冰晶引爆。", down],
+        "Herald of Ice": [red("转盾墙时关掉") + "，换成 " + T("Herald of Ash") + "。"],
+        "Pounce": ["转盾墙后：跳上去砸地（猛击 Slam，能碎墙），自动给最高稀有度的敌人挂印记。"],
+        "Infernal Cry": ["转盾墙后和熊吼交替着碎墙（冷却 8 秒）。"],
+        "Ferocious Roar": ["附近有敌人时立刻获得怒气（对着 Boss 吼一下直接满），之后的攻击带破甲；冷却 8 秒。", "转盾墙后：先立墙，再吼。"],
+        "Shield Wall": [
+            "伤害只看盾牌护甲（每 15 点护甲 5–7 点物理），不吃武器。被你自己的猛击 Slam、战吼 Warcry 或 " + T("Shield Charge")
+            + " 震碎时伤害总增 100%，宝石每 1% 品质再 +2%。",
+            "宝石等级要的力量：" + sw_levels() + "。",
+            gold("升华后") + "：把它放进 " + T("Hollow Form") + " 的第一格，出手速度跟武器攻速走。辅助改插 Hollow Form 的格子，顺序不变；这颗宝石自己的孔就闲置了。",
+        ],
+        "Shockwave Totem": ["放在目标侧面；一根 12 秒，同时只能有 1 根。砸地频率是武器攻速的一半，所以右手要拿快武器。"],
+        "Herald of Ash": [],
+        "Fortifying Cry": ["给自己一层守护 Guard；之后盾牌攻击造成伤害时触发盾波 Shield Wave。"],
+        "Shield Charge": [],
+        "Scavenged Plating": [],
+    }
+
+
+def build_skills_whole():
+    """Whole-period variant: every skill and support is listed at once, in socket order, with no level_interval."""
+    errs = GG.validate()
+    assert not errs, errs
+    use = whole_use()
+    out = []
+    for s in GG.SKILLS:
+        en = s["en"]
+        assert GEMS[en][0]["meta"] == (en in META_NAMES), ("meta flag mismatch", en)
+        lines = [gold(GG.PHASE_LONG[s["phase"]]), s["role"] + "。"]
+        learn = "。".join(x for x in (GG.learn_line(en), plain(s["learn"]).rstrip("。")) if x)
+        if learn:
+            lines.append(learn + "。")
+        lines += use[en]
+        e = {"id": gem_id(en, False), "additional_text": NL.join(lines)}
+        sups, n = [], 0
+        for k in s["picks"]:
+            if not k["plan"]:
+                continue
+            if k["alt"]:
+                head = "和上一孔换着用。"
+            else:
+                n += 1
+                head = "第 %d 孔。" % n
+            note = plain(k["note"])
+            note = re.sub(r"^要第 \d 孔(?:（([^）]*)）)?[，。]?", lambda m: (m.group(1) + "。") if m.group(1) else "", note)
+            t = GG.tier(k["en"])
+            if t and t > 1 and "级辅助宝石" not in note:
+                head += "要 %d 级未切割辅助宝石。" % t
+            sups.append({"id": gem_id(k["en"], True), "additional_text": head + note})
+        if sups:
+            e["support_skills"] = sups
+        out.append(e)
+    return out
+
+
 # ----------------------------------------------------------------------------- inventory hints
 def build_inventory(include_meta):
     talisman = [
@@ -458,11 +538,57 @@ def build_inventory(include_meta):
     return out
 
 
+def build_inventory_whole():
+    """Whole-period variant: one note per slot, phases written out instead of level intervals."""
+    rows = [
+        ("Weapon1", 0, [
+            gold("右手：按阶段换"),
+            "点出 " + NT(HOLLOW_PALM) + " 之前：长杖 Quarterstaff，打孔上符文。",
+            red("点出空掌之后、转盾墙之前：空着") + "。武器组 I 的双手都不能拿东西。商店见到 " + T("Winged Spear") + "（25 敏捷）留一把。",
+            gold("转盾墙之后：单手锤或长矛") + "。优先“所有近战技能等级 +#”；没有就用 " + T("Winged Spear") + "（1.7 攻速）。盾墙不吃武器伤害，白板也行。",
+            "武器攻速决定 " + T("Shockwave Totem") + " 的砸地频率；升华后用 " + T("Hollow Form") + " 放盾墙时，出手速度也跟它走。",
+            "升华后如果把 " + T("Earthquake") + " 也放进 Hollow Form（盾墙 + 震地），右手必须是单手锤：白板首选 " + T("Slim Mace") + "（1.55 攻速）。"]),
+        ("Offhand1", 0, [
+            gold("左手：转盾墙之后拿塔盾 Tower Shield，钱和通货都花在它身上"),
+            red("点出空掌之后、转盾墙之前：空着") + "。金币攒着，转型时买盾、赌盾。",
+            "底材：21 级 " + T("Effigial Tower Shield") + "（32 力量，提前转用），28 级 " + T("Rampart Tower Shield") + "（42 力量），33 级 "
+            + T("Heraldric Tower Shield") + "，36 级 " + T("Stone Tower Shield") + "。",
+            "词缀：“+# 点护甲”和“护甲提高 #%”。开孔塞 " + T("Iron Rune") + "，" + T("Armourer's Scrap") + " 打满 20% 品质；带固定护甲的蓝盾打一颗 "
+            + T("Lesser Essence of Enhancement") + "。",
+            "护甲目标：提前转 150 以上；28 级 200–280；第三、四章 250 以上；间章 600 以上；异界 700 约 T10，1000 以上打 T15。"]),
+        ("Weapon2", 0, [
+            gold("武器组 II：任意魔符 Talisman"),
+            "变狼、变熊用（双手武器，占满一套）。第一章就在商店和掉落里留意。",
+            T("Pounce") + "（赶路；转盾墙后起手挂印记）和 " + T("Ferocious Roar") + "（把怒气拉满；转盾墙后碎墙）都靠它变身。"]),
+        ("Helm1", 0, ["生命、抗性。第一章要冰抗，第二章要电抗，第三章火抗和冰抗都别是负的。"]),
+        ("BodyArmour1", 0, ["生命、抗性。第一章要冰抗，第二章要电抗，第三章火抗和冰抗都别是负的。"]),
+        ("Gloves1", 0, ["攻击附加物理伤害（点伤对盾墙直接生效）、近战技能等级。见到“近战技能等级 +1”的一定留，空手和盾墙都吃。"]),
+        ("Boots1", 0, ["移动速度，第一章尽早找。"]),
+        ("Belt1", 0, ["转盾墙时换 " + T("Plate Belt") + "（24 级可用，自带 140–180 护甲），带电抗。"]),
+        ("Amulet1", 0, ["近战技能等级、力量、抗性。" + T("Rondel of Fragility") + " 伤害高但全抗 −30%，慎用。"]),
+        ("Ring1", 0, [T("Iron Ring") + "（自带 1–4 物理点伤）加抗性，第一章就开始带。"]),
+        ("Ring2", 0, [T("Iron Ring") + "（自带 1–4 物理点伤）加抗性，第一章就开始带。"]),
+        ("Flask1", 0, ["生命药剂：每到新一档就换，优先“恢复量”和“立即恢复”。"]),
+        ("Flask1", 1, ["魔力药剂：每到新一档就换。"]),
+    ]
+    out = []
+    for inv, x, lines in rows:
+        assert (inv, x) in INV, ("inventory id/slot not in PoB2 InventorySlots.lua", inv, x)
+        e = {"inventory_id": inv}
+        if x:
+            e["slot_x"] = x
+        e["additional_text"] = NL.join(lines)
+        out.append(e)
+    return out
+
+
 # ----------------------------------------------------------------------------- document
 HOW_LEVEL = "【怎么看】天赋、技能宝石、装备栏的提示按角色等级出现，鼠标悬停看备注。属性小点的备注写了选哪种属性。“任务书”是任务给的武器组天赋点，当普通点用。"
-HOW_TREE = ("【怎么看】整棵天赋树一次全部显示，不跟角色等级走。鼠标悬停在每个点上，备注第一行写着它是第几点："
-            "手上有几个天赋点（任务书给的也算），就按编号从小到大点到第几号。属性小点的备注写了选哪种属性。"
-            "备注里写着“洗掉”的 3 个点只在转盾墙之前用，28 级后不再显示。技能宝石和装备栏的提示仍按角色等级出现。")
+HOW_TREE = ("【怎么看】全期版，什么都不跟角色等级走。天赋：整棵树一次显示，每个点备注的第一行写着它是第几点，"
+            "手上有几个天赋点（任务书给的也算）就按编号点到第几号；属性小点的备注写了选哪种属性；"
+            "写着“洗掉”的 3 个点转盾墙时洗（它们会显示到 28 级，提前洗了不用理会）。"
+            "技能和辅助：每个技能备注的第一行写着阶段（冰刺期 / 盾墙期 / 全程），辅助的备注写着第几孔，有几个孔就从前往后插几颗。"
+            "装备栏的备注按阶段写。")
 
 
 def build_doc(include_meta, with_asc=True, tree=False):
@@ -483,6 +609,9 @@ def build_doc(include_meta, with_asc=True, tree=False):
         "",
         "【打 Boss】狼扑 Pounce 起手，贴脸立墙，熊吼 Ferocious Roar 震碎，再立墙用战吼震碎，然后放图腾并连点盾墙。",
         "",
+        "【提前转】22–27 级也能转，技能和辅助不变：盾墙用 7 级以上的未切割技能宝石学（41 力量），盾用 " + T("Effigial Tower Shield")
+        + "，洗出来的 3 点先按编号往后点。",
+        "",
         "【升华】第一次点 " + NT(1739) + "，把盾墙插进 " + T("Hollow Form") + " 里放，出手速度跟武器攻速走。",
         "",
     ]
@@ -495,7 +624,7 @@ def build_doc(include_meta, with_asc=True, tree=False):
     d += ["", "思路：大K、阿良良木夕；数值用 poe2brain 0.5.5 和 Path of Building 2 核对。"]
     name = "武圣 冰刺转盾墙 28级 - Martial Artist Glacial Cascade to Shield Wall"
     if tree:
-        name += "（全树版）"
+        name += "（全树 · 全期版）"
     elif include_meta:
         name += "（含 Meta 宝石）"
     if not with_asc:
@@ -506,8 +635,8 @@ def build_doc(include_meta, with_asc=True, tree=False):
         "description": NL.join(d),
         "ascendancy": ASC_ID,
         "passives": build_passives(tree) + build_ascendancy(tree),
-        "skills": build_skills(include_meta),
-        "inventory_slots": build_inventory(include_meta),
+        "skills": build_skills_whole() if tree else build_skills(include_meta),
+        "inventory_slots": build_inventory_whole() if tree else build_inventory(include_meta),
     }
     if not with_asc:
         del doc["ascendancy"]
@@ -756,6 +885,32 @@ def check_tree(doc):
     return errs, len(plan_entries), len(asc_entries)
 
 
+def check_whole(doc):
+    """Whole-period file: nothing in skills, supports or inventory depends on the level; the content equals g_gems."""
+    errs = []
+    for s in doc["skills"]:
+        if "level_interval" in s:
+            errs.append("skill with an interval: " + s["id"])
+        if len(s.get("support_skills", [])) > 5:
+            errs.append("more than 5 supports: " + s["id"])
+        for x in s.get("support_skills", []):
+            if "level_interval" in x:
+                errs.append("support with an interval: " + x["id"])
+    got = [(GAME_IDS[s["id"]][0], [GAME_IDS[x["id"]][0] for x in s.get("support_skills", [])]) for s in doc["skills"]]
+    want = [(s["en"], [k["en"] for k in s["picks"] if k["plan"]]) for s in GG.SKILLS]
+    if got != want:
+        errs.append("skills differ from g_gems: %r" % ([g for g in got if g not in want],))
+    seen = set()
+    for s in doc["inventory_slots"]:
+        key = (s["inventory_id"], s.get("slot_x", 0))
+        if "level_interval" in s:
+            errs.append("inventory slot with an interval: %s/%s" % key)
+        if key in seen:
+            errs.append("inventory slot listed twice: %s/%s" % key)
+        seen.add(key)
+    return errs
+
+
 EXPECT = {
     13: {"Glacial Cascade": ["Concentrated Area", "Rage I"], "Frozen Locus": ["Elemental Armament I", "Ice Bite I"], "Frost Bomb": [],
          "Herald of Ice": ["Magnified Area I"], "Pounce": [], "Infernal Cry": []},
@@ -835,7 +990,7 @@ def main():
         e1 = check_schema(back)
         e2 = check_ids(back, include_meta)
         e3, n_plan, n_asc = check_tree(back) if tree else check_levels(back)
-        e4 = check_setups(back, include_meta)
+        e4 = check_whole(back) if tree else check_setups(back, include_meta)
         longest = max(len(o.get("additional_text", "")) for sec in ("passives", "skills", "inventory_slots") for o in back[sec])
         print("=" * 100)
         print(path)
