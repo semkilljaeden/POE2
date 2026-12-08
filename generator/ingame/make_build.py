@@ -2,7 +2,7 @@
 """Generate official PoE2 Build Planner *.build files (GGG developer docs -> File Formats -> Build Planner,
 "Version: 1 (Experimental)") from the already validated plan in g_plan.py (imported read-only).
 
-usage: make_build.py <scratchpad dir> <output dir>
+usage: make_build.py <generator dir> <output dir> [all]
 
 Every id is looked up, never typed by hand:
   passives   -> stringId in PoB2 TreeData/0_5/tree.json   (PassiveSkills table id)
@@ -616,7 +616,8 @@ def build_doc(include_meta, with_asc=True, tree=False):
         "",
     ]
     if include_meta:
-        d.append("【注意】这一版把 Pounce 和 Ferocious Roar 也写进了技能列表。官方文档说 Meta 宝石暂不支持；如果加载报错，换用不含 Meta 宝石的那一版。")
+        d.append("【注意】Pounce 和 Ferocious Roar 是 Meta 宝石，官方格式说明写着暂不支持。游戏里如果没显示这两个技能，照网页攻略“全期技能与辅助”一节配。"
+                 if tree else "【注意】这一版把 Pounce 和 Ferocious Roar 也写进了技能列表。官方文档说 Meta 宝石暂不支持；如果加载报错，换用不含 Meta 宝石的那一版。")
     else:
         d.append("【没写进技能列表的】Pounce、Ferocious Roar、Hollow Form 是 Meta 宝石，官方格式暂不支持；配法写在武器组 II 和盾墙的备注里。")
     if not with_asc:
@@ -978,8 +979,12 @@ def main():
     assert not problems
     print("ascendancy id:", ASC_ID)
     results = []
-    variants = ((False, True, False, ""), (True, True, False, "_含Meta宝石"), (True, False, False, "_含Meta宝石_无升华字段"),
-                (True, True, True, "_全树"), (True, False, True, "_全树_无升华字段"))
+    # The whole-period file is the one that is published. The older level-by-level variants and the test variants
+    # without the ascendancy field are only written when a third argument "all" is given.
+    variants = ((True, True, True, "_全树"),)
+    if len(sys.argv) > 3 and sys.argv[3] == "all":
+        variants += ((False, True, False, ""), (True, True, False, "_含Meta宝石"), (True, False, False, "_含Meta宝石_无升华字段"),
+                     (True, False, True, "_全树_无升华字段"))
     for include_meta, with_asc, tree, suffix in variants:
         doc = build_doc(include_meta, with_asc, tree)
         path = write(doc, PREFIX + suffix + ".build")
