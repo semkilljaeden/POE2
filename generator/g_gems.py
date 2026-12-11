@@ -46,7 +46,7 @@ def colour(en):
 
 
 # ------------------------------------------------------------------ hover texts for the recommended supports
-# My own short Chinese summaries of the descriptions in the database (patch 0.5.5), same rule as g_tips.DESC.
+# My own short Chinese summaries of the descriptions in the database (written for 0.5.5, revised for 1.0.0), same rule as g_tips.DESC.
 _FAM = {
     'Aftershock': '辅助你自己使用的猛击（Slam）：有几率追加一次余震（Aftershock）。',
     'Armour Break': '辅助能击中敌人的技能：击中时按造成的物理伤害的一部分击破护甲（Armour Break）。',
@@ -57,7 +57,7 @@ _FAM = {
     'Brambleslam': '辅助猛击（Slam）技能：触发荆棘丛（Brambles），留下会伤害并致残（Maim）敌人的荆棘地面。对召唤物和图腾使用的技能无效。',
     'Branching Fissures': '辅助会在地面制造裂隙（Fissure）的技能：从主裂隙分出额外的次级裂隙，次级裂隙的范围和伤害较低。',
     'Brink': '辅助近战攻击：晕眩累积更快，但它自己不能把敌人击晕。',
-    'Brutality': '辅助伤害技能：提高物理伤害，代价是其他伤害类型。',
+    'Brutality': '辅助伤害技能：获得额外物理伤害，代价是元素伤害总降 50%（1.0 改的）。',
     'Cannibalism': '辅助常驻增益技能：技能开着时，击杀回复生命。',
     "Cirel's Cultivation": '传承（Lineage）辅助宝石。辅助图腾技能：这种图腾最多只能有一个，但它会按附近友方图腾的数量获得大幅强化。对召唤物使用的技能无效。',
     'Close Combat': '辅助攻击技能：离敌人越近，伤害越高。',
@@ -96,7 +96,8 @@ _FAM = {
     'Lifetap': '辅助任意技能：魔力消耗改为消耗生命。不能辅助占用精魂的技能。',
     'Long Fuse': '辅助有引爆时间的技能：引爆时间大幅延长，引爆伤害大幅提高。',
     'Longshot': '辅助攻击技能：离目标越远，伤害越高。',
-    'Mark for Death': '辅助印记技能：被标记的敌人受到物理伤害时护甲会被击破。',
+    'Mark for Death': '辅助印记技能：被标记的敌人受到的破甲量提高（1.0 改的）。',
+    'Premeditation': '辅助能强化其他技能的技能（比如战吼）：被它强化的技能伤害更高。',
     'Mark of Siphoning': '辅助印记技能：你用攻击击中被标记的敌人时偷取魔力。',
     'Momentum': '辅助你自己使用的伤害技能：使用技能时移动了足够的距离，伤害就更高。传送不算移动距离。',
     'Opening Move': '辅助能击中敌人的位移（Travel）技能：击中满血敌人时使其目眩（Daze）。',
@@ -127,7 +128,7 @@ _FAM = {
 # tiers whose description in the database differs from tier I
 _SPEC = {
     'Armour Break III': _FAM['Armour Break'] + '用它把护甲完全击破时，有几率获得一个耐力球（Endurance Charge）。',
-    'Brutality III': '辅助伤害技能：提高物理伤害，代价是其他伤害类型；击中还有几率无视物理伤害减免。',
+    'Brutality III': '辅助伤害技能：获得额外物理伤害，代价是元素伤害（1.0 改名为 Pure Brutality，去掉了无视物理减伤的几率）。',
     'Fist of War III': '辅助你自己使用的猛击（Slam）：隔较长时间获得一次非常强力的先祖强化（Ancestral Boost）。',
     'Fortress II': '辅助造直线墙的技能：墙改为围成一圈，但击中伤害降低、范围缩小。',
     'Harmonic Remnants II': _FAM['Harmonic Remnants'][:-1] + '，并有几率多产生一个残迹。',
@@ -136,7 +137,7 @@ _SPEC = {
     'Second Wind III': _FAM['Second Wind'][:_FAM['Second Wind'].index('不能')] + '技能用掉、进入冷却时回复你的生命。' + _FAM['Second Wind'][_FAM['Second Wind'].index('不能'):],
     'Short Fuse II': '辅助过一段时间后引爆的技能：引爆前的等待时间大幅缩短，代价是伤害。',
     'Stun III': '辅助能击中敌人的技能：晕眩累积大幅加快，代价是伤害。',
-    'Urgent Totems III': _FAM['Urgent Totems'][:-1] + '；图腾自己的攻击速度和施法速度也提高。',
+    'Urgent Totems III': _FAM['Urgent Totems'][:-1] + '；图腾自己的攻击速度和施法速度也提高。1.0 起不再能获得。',
 }
 _ROMAN = re.compile(r'^(.*?) (I|II|III)$')
 
@@ -187,7 +188,7 @@ SKILLS = [
     # ---- both phases
     S('Pounce', 'all', '冰刺期赶路；盾墙期是起手技，跳上去自动挂印记', [
         pk('Mark of Siphoning', 'doc', '转盾墙后再插：回蓝。冰刺期这个技能不用配辅助。'),
-        pk('Mark for Death', 'doc', '转盾墙后再插：让物理伤害击破护甲。'),
+        pk('Mark for Death', 'doc', '转盾墙后再插：被标记的敌人受到的破甲量提高 30%（1.0 改的）。'),
     ], learn='要变狼，靠武器组 II 的魔符。'),
     S('Infernal Cry', 'all', '冰刺期打 Boss 多一段爆发；盾墙期是第二个碎墙战吼', [
         pk('Cooldown Recovery I', 'data', '资料里这个技能没配辅助。辅助宝石有多的再插：冷却更快，墙碎得更勤。', plan=False),
@@ -197,23 +198,22 @@ SKILLS = [
         pk('Raging Cry', 'doc', '第一颗就切它。'),
         pk('Tireless', 'doc', ''),
         pk('Cooldown Recovery I', 'doc', '要第 3 孔。主线在第三章给熊吼开三孔。'),
-        pk('Enraged Warcry I', 'data', '要第 4 孔，资料没写到这里。文档把这颗配在 Fortifying Cry 上：消耗怒气跳过冷却。', plan=False),
-    ], learn='要变熊，同样靠武器组 II 的魔符。技能宝石升级的优先级仅次于盾墙；升 8 级要 28 智慧，不够就不升，它的作用不靠等级。'),
+    ], more='0.5.5 时第 4 孔可以放 {{s:Enraged Warcry I}}。1.0 把 {{s:Raging Cry}} 并进了 Enraged Warcry 系列，同系列的两颗不能插在同一个技能上，所以这里不再列它。',
+        learn='要变熊，同样靠武器组 II 的魔符。技能宝石升级的优先级仅次于盾墙；升 8 级要 28 智慧，不够就不升，它的作用不靠等级。'),
     # ---- after the switch
     S('Shield Wall', 'wall', '主输出', [
         pk('Magnified Area II', 'doc', '清怪用。只要 2 级辅助宝石；手里没有就先用 I（转型时从 Herald of Ice 上拔下来的那颗）。'),
         pk('Concentrated Area', 'doc', '打 Boss 时把增幅光环换成它，打完换回去。', alt=True),
         pk('Fire Attunement', 'doc', ''),
-        pk('Rapid Attacks II', 'doc', '要第 3 孔（主线的第一个三孔就给盾墙）。没有 2 级辅助宝石时先用 I。'),
+        pk('Rapid Attacks II', 'doc', '要第 3 孔（主线的第一个三孔就给盾墙）。没有 2 级辅助宝石时先用 I。1.0 起是攻击速度 +20%（之前 +25%）。'),
         pk('Close Combat I', 'doc', '要第 4 孔。文档的配置到这里为止。'),
     ], learn='必须装备盾牌。未切割技能宝石每高一级就给它升一级，所有棱镜也给它。',
         more='第 5 孔资料没有写。游戏内推荐里还能选的见下面一行：{{s:Close Combat II}} 可以顶替 I；{{s:Rage II}}、{{s:Heft}} 能不能被墙的爆炸触发，要进游戏确认。'
-             '{{s:Brutality I}} 这一系列是拿其他伤害类型换物理，和 {{s:Fire Attunement}}（获得额外火焰伤害）方向相反，两者只能选一边。'
+             '{{s:Brutality I}} 这一系列 1.0 改成了“获得额外物理伤害，元素伤害总降 50%”，和 {{s:Fire Attunement}}（获得额外火焰伤害）方向相反，两者只能选一边。'
              '{{s:Fortress I}} 把墙变成一圈但伤害更低，大K 在视频里切错过，别用。'
              '<b>升华后</b>盾墙放进 {{s:Hollow Form}}，辅助改插 Hollow Form 的格子，顺序照这里；两种放法见“28 级转型与技能搭配”。'),
     S('Shockwave Totem', 'wall', '自动碎墙：图腾砸地是猛击，替你把墙震碎', [
         pk('Urgent Totems I', 'doc', '图腾放得更快。'),
-        pk('Urgent Totems III', 'data', '有 3 级辅助宝石时可以顶替 I：图腾自己的攻击速度也提高，砸地更勤。', plan=False, alt=True),
         pk('Prolonged Duration I', 'data', '资料里第 2 孔空着。想插的话：一根图腾站得更久，少补几次。', plan=False),
     ], learn='伤害很低，不用追等级，也不用配伤害辅助。冰刺期没有墙可碎，转型时再学。'),
     S('Herald of Ash', 'wall', '清怪补伤害；转型时顶替 Herald of Ice', [
@@ -222,9 +222,10 @@ SKILLS = [
     ], learn='占 30 精魂。主线用莫顿挖石场赛季奖励的那颗精魂宝石'),
     S('Fortifying Cry', 'wall', '第三个战吼：给守护，并顶替 Infernal Cry 的位置', [
         pk('Raging Cry', 'doc', '只有一颗就从熊吼上拔过来；有两颗就两个战吼都带。'),
-        pk('Brutality II', 'doc', ''),
-        pk('Enraged Warcry I', 'doc', '要第 3 孔。文档配置：消耗怒气跳过战吼冷却。'),
-    ], learn='9 级技能宝石和盾墙升 9 级抢同一颗：先给盾墙，第二颗再学它。'),
+        pk('Brutality II', 'doc', '1.0 改为：获得 30% 伤害的额外物理伤害，元素伤害总降 50%。'),
+    ], more='文档原来在第 3 孔配 {{s:Enraged Warcry I}}（消耗怒气跳过战吼冷却）。1.0 把 {{s:Raging Cry}} 并进了 Enraged Warcry 系列，同系列的两颗不能插在同一个技能上：'
+            '想要“跳过冷却”就把 Raging Cry 换成它，两颗不能同时带。',
+        learn='9 级技能宝石和盾墙升 9 级抢同一颗：先给盾墙，第二颗再学它。'),
     S('Shield Charge', 'wall', '可选：位移兼碎墙', [
         pk('Vanguard I', 'data', '资料里没配辅助，不插也行。游戏内推荐里的这颗：用它把敌人击晕时获得守护。', plan=False),
     ], learn='有多余的技能宝石再学。右手是锤的话可以改学 Leap Slam。'),

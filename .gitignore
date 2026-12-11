@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# game data fetched from GGG / poe2brain (see CLAUDE.md), not ours to republish
+treedata/

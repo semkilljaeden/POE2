@@ -1,6 +1,6 @@
 # POE2 武圣攻略项目：交接说明
 
-这个仓库是一份 Path of Exile 2 攻略的全部可再生材料：**武圣（Martial Artist，武僧 Monk 的升华）前期冰川之刺（Glacial Cascade），28 级转盾墙（Shield Wall）**。
+这个仓库是一份 Path of Exile 2 攻略的全部可再生材料：**武圣（Martial Artist，武僧 Monk 的升华）前期冰川之刺（Glacial Cascade），28 级转盾墙（Shield Wall）**。数据对应 **1.0.0**（2026-12-12 从 0.5.5 改过来）。
 攻略不是手写的 HTML，而是由 `generator/` 里的 Python 脚本生成。**任何内容修改都改生成器再重建，不要手改 `index.html`。**
 
 公开网页（GitHub Pages）：https://semkilljaeden.github.io/POE2/
@@ -11,6 +11,8 @@
 |---|---|
 | `index.html` | 生成出来的攻略网页，也是 Pages 的入口 |
 | `build-planner/武圣_冰刺转盾墙_28级_全树.build` | 游戏内 Build Planner 文件，只保留全期版这一个（见下） |
+| `treedata/1_0/` | **不进仓库**（`.gitignore`）。1.0 的数据：`data.json` 官方天赋树导出，`poe2_1.0.sqlite` poe2brain 的 1.0 数据库，`patch_1_0_deltas.json` 官方 1.0.0 补丁改动表。来源见“换电脑后的准备” |
+| `generator/treelib.py` | 读官方天赋树导出并整理成生成器用的结构（名字去标记、邻接表、`stringId`） |
 | `generator/g_build.py` | 入口；`g_plan.py` 天赋顺序；`g_sec1/2/3.py` 各章文字；`g_gems.py` 全期技能与辅助表（网页和全期版 `.build` 共用）；`g_sec4.py` “全期技能与辅助”一节和“提前转”；`g_tips.py` 悬停说明；`g_core.py` 名称与图标登记；`g_tree.py` 天赋树图；`g_zones.py` 地图 |
 | `generator/ingame/make_build.py` | 生成并校验 `.build` 文件 |
 | `generator/img_run.py` | 把网页转成长图（电脑版、手机版） |
@@ -21,11 +23,12 @@
 ## 换电脑后的准备
 
 1. 安装 [uv](https://docs.astral.sh/uv/) 和 git。
-2. 安装 poe2brain：克隆 https://github.com/lifan-builds/poe2brain 到 `~/src/poe2brain`，按它的 README 初始化（它会下载游戏数据库和 Path of Building 2 的数据）。它同时提供 `mcp__poe2brain__poe2_*` 这组 MCP 工具，是核对数据的唯一依据。
+2. 安装 poe2brain：克隆 https://github.com/lifan-builds/poe2brain 到 `~/src/poe2brain`，按它的 README 初始化（它会下载游戏数据库和 Path of Building 2 的数据）。它同时提供 `mcp__poe2brain__poe2_*` 这组 MCP 工具，用来核对数据（注意它装的是哪个版本的数据，见“还没解决的问题”）。
 3. 克隆本仓库。
-4. 生成器默认到这两个位置找数据，位置不同就设环境变量：
-   - `POE2BRAIN_DB`，默认 `~/src/poe2brain/data/poe2_0.5.5.sqlite`
-   - `POB2_SRC`，默认 `~/.cache/poe2brain/pob2/PathOfBuilding-PoE2/src`
+4. 生成器要三份数据，位置不同就设环境变量：
+   - 天赋树：`POE2_TREE_JSON`，默认 `treedata/1_0/data.json`。这是 GGG 官方导出，取自 https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/data.json （sha256 `765bcfa6…0e5966`）。
+   - 数据库：`POE2BRAIN_DB`；不设时先找 `~/src/poe2brain/data/poe2.sqlite`，再找 `treedata/1_0/poe2_1.0.sqlite`，并且要求库里 `meta.patch` 是 `1.0.0`，否则报错。poe2brain 更新到 0.4.2 以后它自带的 `data/poe2.sqlite` 就是 1.0 的；没更新时可以在 poe2brain 目录 `git fetch origin` 后用 `git show origin/main:data/poe2.sqlite > …/treedata/1_0/poe2_1.0.sqlite` 取出来（2026-12-12 就是这么做的，没有动用户装好的 poe2brain）。
+   - `POB2_SRC`，默认 `~/.cache/poe2brain/pob2/PathOfBuilding-PoE2/src`。只用来取宝石 `gameId`、装备栏 id 和技能逐级数值（盾墙伤害、空掌表、Hollow Form 70%），这部分还是 0.5 版的 PoB2 数据。
 5. 转长图需要 Microsoft Edge（`img_run.py` 里写的是 Windows 的默认安装路径）。
 
 ## 常用命令
@@ -61,7 +64,15 @@ PYTHONUTF8=1 uv run python -I "REPO/generator/img_run.py" "<页面目录>" "<输
 - **数据核对**：名称和数值用 poe2brain 核对，不凭记忆；只来自视频或文档、数据里查不到的，要标明。
 - **悬停说明**：网页里每个技能和辅助宝石的名字悬停时要有介绍。
 - **28 级转盾墙**是主线，不是 22 级；提前转只作为旁注。
-- **空掌之术 / 空明之掌（Hollow Palm Technique）越早越好**：它离武僧起点最短 13 个点，所以排在第 13 点（约 11 级，第一章两本书到手后），起点旁的 4 个攻击伤害点放到 11–14 级补。大K 的顺序（先点伤害、13–14 级再空手）保留为备选。
+- **1.0 改版的三条要求**（2026-12-12，用户原话："load the 1.0 passive tree. update our bd and planner accordingly. do remember we need to utilise the new attack damage at the beginning and we need to hit the honed blade as early possible as it is a replacement of serrated edge. we still need to use the potential bug mentioned here https://www.pathofexile.com/forum/view-thread/4022589"）。落实成：
+  - 头 4 点拿起点旁的攻击伤害小点（10364、42857、7576、33866，共 +36%），第 5 点 行云流水 / 势如流水（Flow Like Water）。
+  - 空掌之术 / 空明之掌（Hollow Palm Technique）因此从“第 13 点、约 11 级”变成**第 15 点、约 12 级**；最短 13 点的走法在网页里列为备选。这是我为了满足“先用攻击伤害”做的取舍，用户没有单独确认过。
+  - 砥砺之刃 / 锋芒之目（Honed Blade，53150）在空掌之后顺着属性点直接走到，**20 级点出**（第 23 点）。Serrated Edges 在 1.0 里没有了（原位置是毒系的 Infused Edge）。
+  - 28 级只洗空掌这 1 点（以前洗 3 点）：通向它的属性点现在是去 Honed Blade 的路。
+  - 论坛帖那段“盾墙约 4 倍伤害”写在“核心机制”里（`m-bug`），明确标了未证实：帖子是 0.5.5 时发的、没有官方回复；Honed Blade 不在帖子的名单里，是按“同类条件”推的；只对稀有和传奇怪生效。36 级的 风格转换 / 篡式者（Stylebender）在名单里。
+  - 29 级以后的点是我按 1.0 的树重新排的，不是 大K 或阿良的顺序：去掉了 Stupefy、Disorientation、Blinding Strike、Imbibed Power、Step Like Mist（1.0 删了这条线上的目眩 / 致盲来源），加了 Staggering Palm、Forcewave、Reaching Strike、近战攻速。用户没有对这段表过态。
+  - 1.0 把 Raging Cry 并进了 Enraged Warcry 系列，所以 Fortifying Cry 和 Ferocious Roar 上不再配 Enraged Warcry I；“同系列不能插在同一个技能上”是游戏的通用规则，不是这次从数据里读出来的。Urgent Totems III 在 1.0 不再能获得，从可选项里去掉了。
+- **空掌之术越早越好**这条原来的决定（0.5.5 时排在第 13 点）被上面那条取代；大K 的顺序（先点伤害、13–14 级再空手）和现在的主线已经很接近。
 - **盾墙通过升华技能空无型态 / 虚空魅影（Hollow Form）释放**，攻速与它挂钩。原始资料没有这个打法，网页里写明是用户的打法，并用 PoB2 数据说明（Hollow Form 的频率是武器攻速的 70%）。
 - **不要暴击球（Power Charge）来源**：盾墙上限 2 面，有暴击球时 Hollow Form 会放 3 个幻影，互相顶掉。
 - Hollow Form 的插槽数量（2 个，36 级第 3 个，间章第 4 个，90 级第 5 个）和“盾墙 + 震地（Earthquake），需要锤”的放法来自一篇社区攻略，不是数据；网页把它列为放法 A，和放法 B（盾墙 + 辅助，图腾和战吼震碎）并排。用户没说自己用哪种。
@@ -77,9 +88,9 @@ PYTHONUTF8=1 uv run python -I "REPO/generator/img_run.py" "<页面目录>" "<输
 格式说明：https://www.pathofexile.com/developer/docs/game#buildplanner （Version 1，实验性；不支持 Meta 宝石）。
 
 - `.build` 是一个 JSON。`level_interval` 在天赋、技能、辅助、装备栏上都是可选的；格式里没有“顺序”或“第几点”字段，顺序只能写进 `additional_text`。
-- ID 取自数据而不是名字：天赋用 PoB2 `TreeData/<版本>/tree.json` 的 `stringId`；宝石用 `Data/Gems.lua` 的 `gameId`；升华用 `internalId`（武圣是 `Monk1`）；装备栏见 `Data/InventorySlots.lua`。
+- ID 取自数据而不是名字：天赋用官方天赋树导出（`treedata/1_0/data.json`）里每个点的 `id`（0.5.5 时用的是 PoB2 `TreeData/<版本>/tree.json` 的 `stringId`，是同一个东西）；宝石用 `Data/Gems.lua` 的 `gameId`；升华用 `internalId`（武圣是 `Monk1`）；装备栏见 `Data/InventorySlots.lua`。
 - 格式里没有基础职业字段，只有可选的 `ascendancy`。
-- **只保留最新的全期版一个文件** `武圣_冰刺转盾墙_28级_全树.build`（2026-12-09，用户原话：“你删掉其他过期的bd planner 只留最新的”）。它带升华字段和 Meta 宝石；除了 28 级要洗掉的 3 个点带 `[1, 27]`，天赋、技能、辅助、装备栏都不带等级区间；同一个装备栏只写一条备注，每个技能最多 5 颗辅助（不清楚游戏对超过孔数的辅助怎么处理，所以没多写）。
+- **只保留最新的全期版一个文件** `武圣_冰刺转盾墙_28级_全树.build`（2026-12-09，用户原话：“你删掉其他过期的bd planner 只留最新的”）。它带升华字段和 Meta 宝石；除了 28 级要洗掉的那 1 个点（空掌）带 `[1, 27]`，天赋、技能、辅助、装备栏都不带等级区间；同一个装备栏只写一条备注，每个技能最多 5 颗辅助（不清楚游戏对超过孔数的辅助怎么处理，所以没多写）。
 - 已删掉的四个旧变体：按等级显示的基础版和 `_含Meta宝石`，以及两个 `_无升华字段` 测试版。生成器还能写它们（`make_build.py ... all`），旧文件也在 git 历史里（提交 `7a64a8d` 及之前）。不要自己再加回来。
 - **重新生成后直接覆盖到游戏的 BuildPlanner 文件夹，不用再问**（2026-12-08，用户原话：“你直接粘贴到poe2目标文件夹 不要再问我，自动操作”）。只限这一个攻略文件，文件夹里别的东西不要动。
 - 文件要直接放进“文档\My Games\Path of Exile 2\BuildPlanner\”（不能放子文件夹；Windows 的“文档”可能被 OneDrive 重定向到别处）。游戏会监视这个文件夹，不用重启。
@@ -89,6 +100,13 @@ PYTHONUTF8=1 uv run python -I "REPO/generator/img_run.py" "<页面目录>" "<输
 
 - 用户在一个刚建的武僧上导入后说“升华前的武僧好像没有被正确识别”。原因没查明。带升华字段和不带的两个文件在日志里都显示加载成功，但用户没说现在用哪个、症状还在不在。
 - 全期版 `.build` 在 2026-12-08 23:55 复制进游戏的 BuildPlanner 文件夹后，`Client.txt` 里出现了 `Successfully loaded build`，也就是能加载。但技能和辅助不带等级区间时游戏里具体怎么显示，还没有用户的反馈。
-- 两套长图是 2026-12-06 出的，不含之后加的内容（下载链接、“全期技能与辅助”一节、“提前转”）。要更新就重新出图。
+- 两套长图是 2026-12-06 出的，还是 0.5.5 的内容，和现在的网页差得很远。要用就重新出图。
 - 国服还是国际服，用户没回答（不要擅自调用 poe2brain 的 `poe2_init`）。
-- 攻略数据对应 0.5.5。PoE2 1.0 预告在 2026-12-11 上线，天赋树会大改；上线后等 poe2brain 的数据更新，再逐项重新核对并重建。
+- **1.0 版（2026-12-12）没核对到的部分**：
+  - 1.0 的 `.build` 在 2026-12-12 01:54 复制进了游戏的 BuildPlanner 文件夹，但当时游戏没开，`Client.txt` 里还没有它的加载记录。天赋 id 全部取自官方 1.0 导出，宝石 id 都能在 1.0 数据库里找到（本名或别名），装备栏 id 没有 1.0 的数据可对。
+  - 逐图流程、哪张图给什么宝石、Boss 打法仍然来自 0.5.5 时期的视频和文档，1.0 没有重新走过。
+  - 盾墙逐级伤害、空掌基础伤害表、Hollow Form “攻速 70%”取自 0.5 版 PoB2 数据；1.0 补丁说明没提到它们有改动，但 PoB2 的 1.0 数据出来后要再对一遍。
+  - poe2brain 的 1.0 数据库里有些说明文字没刷新（例如 Mark for Death 还是旧文字），这类以补丁改动表 `patch_1_0_deltas` 为准。
+  - 用户装的 poe2brain 还是 0.3.3 / 0.5.5，`mcp__poe2brain__poe2_*` 工具答的是旧数据。更新命令是 `uv --directory ~/src/poe2brain run poe2 update`，之后要重启 MCP 服务；我没有替用户更新。
+  - Honed Blade 的中文名（国际服 砥砺之刃，国服 锋芒之目）来自 poe2db，poe2brain 里没有。
+  - 论坛帖说的 4 倍伤害在 1.0 里是否存在，没有人验证过。

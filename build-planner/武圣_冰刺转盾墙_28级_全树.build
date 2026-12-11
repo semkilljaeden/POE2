@@ -1,64 +1,64 @@
 {
   "name": "武圣 冰刺转盾墙 28级 - Martial Artist Glacial Cascade to Shield Wall（全树 · 全期版）",
   "author": "poe2brain 校验整理（思路：大K、阿良良木夕）",
-  "description": "武圣 Martial Artist（僧侣/行者 Monk）开荒：1–27 级 冰川之刺 Glacial Cascade（攒够 13 个天赋点、约 11 级点出 空掌之术/空明之掌 Hollow Palm Technique 后空手打），28 级洗 3 点转 盾墙 Shield Wall。加点排到 54 级。\n\n【怎么看】全期版，什么都不跟角色等级走。天赋：整棵树一次显示，每个点备注的第一行写着它是第几点，手上有几个天赋点（任务书给的也算）就按编号点到第几号；属性小点的备注写了选哪种属性；写着“洗掉”的 3 个点转盾墙时洗（它们会显示到 28 级，提前洗了不用理会）。技能和辅助：每个技能备注的第一行写着阶段（冰刺期 / 盾墙期 / 全程），辅助的备注写着第几孔，有几个孔就从前往后插几颗。装备栏的备注按阶段写。\n\n【28 级转型】The Dreadnought 第二遍刷到 Boss 房门口时回城：买或赌 壁垒塔盾 Rampart Tower Shield；找 黑衣幽灵 The Hooded One 洗掉空掌和通向它的两个属性点，改点 锯齿刀锋/锯齿锋缘 Serrated Edges 那一圈；武器组 I 换单手锤或长矛加塔盾；学 盾墙 Shield Wall、震波图腾 Shockwave Totem、灰烬之捷 Herald of Ash；下掉冰系的四个技能。\n\n【打 Boss】狼扑 Pounce 起手，贴脸立墙，熊吼 Ferocious Roar 震碎，再立墙用战吼震碎，然后放图腾并连点盾墙。\n\n【提前转】22–27 级也能转，技能和辅助不变：盾墙用 7 级以上的未切割技能宝石学（41 力量），盾用 灵像塔盾 Effigial Tower Shield，洗出来的 3 点先按编号往后点。\n\n【升华】第一次点 空无型态之技/形虚式 Hollow Form Technique，把盾墙插进 空无型态/虚空魅影 Hollow Form 里放，出手速度跟武器攻速走。\n\n【注意】Pounce 和 Ferocious Roar 是 Meta 宝石，官方格式说明写着暂不支持。游戏里如果没显示这两个技能，照网页攻略“全期技能与辅助”一节配。\n\n思路：大K、阿良良木夕；数值用 poe2brain 0.5.5 和 Path of Building 2 核对。",
+  "description": "武圣 Martial Artist（僧侣/行者 Monk）开荒：1–27 级 冰川之刺 Glacial Cascade（头 4 点拿起点旁的攻击伤害，第 15 点、约 12 级点出 空掌之术/空明之掌 Hollow Palm Technique 后空手打，20 级点出 砥砺之刃/锋芒之目 Honed Blade），28 级洗 1 点转 盾墙 Shield Wall。加点排到 54 级。天赋树是 1.0.0 的。\n\n【怎么看】全期版，什么都不跟角色等级走。天赋：整棵树一次显示，每个点备注的第一行写着它是第几点，手上有几个天赋点（任务书给的也算）就按编号点到第几号；属性小点的备注写了选哪种属性；写着“洗掉”的那 1 个点（空掌）转盾墙时洗（它会显示到 28 级，提前洗了不用理会）。技能和辅助：每个技能备注的第一行写着阶段（冰刺期 / 盾墙期 / 全程），辅助的备注写着第几孔，有几个孔就从前往后插几颗。装备栏的备注按阶段写。\n\n【28 级转型】The Dreadnought 第二遍刷到 Boss 房门口时回城：买或赌 壁垒塔盾 Rampart Tower Shield；找 黑衣幽灵 The Hooded One 洗掉空掌这 1 点，改点 杀手本能 Killer Instinct；武器组 I 换单手锤或长矛加塔盾；学 盾墙 Shield Wall、震波图腾 Shockwave Totem、灰烬之捷 Herald of Ash；下掉冰系的四个技能。\n\n【打 Boss】狼扑 Pounce 起手，贴脸立墙，熊吼 Ferocious Roar 震碎，再立墙用战吼震碎，然后放图腾并连点盾墙。\n\n【提前转】22–27 级也能转，技能和辅助不变：盾墙用 7 级以上的未切割技能宝石学（41 力量），盾用 灵像塔盾 Effigial Tower Shield，洗出来的 1 点按编号往后点。\n\n【升华】第一次点 空无型态之技/形虚式 Hollow Form Technique，把盾墙插进 空无型态/虚空魅影 Hollow Form 里放，出手速度跟武器攻速走。\n\n【注意】Pounce 和 Ferocious Roar 是 Meta 宝石，官方格式说明写着暂不支持。游戏里如果没显示这两个技能，照网页攻略“全期技能与辅助”一节配。\n\n思路：大K、阿良良木夕；天赋用官方 1.0.0 天赋树数据、技能用 poe2brain 1.0 数据核对。",
   "ascendancy": "Monk1",
   "passives": [
     {
-      "id": "evasion_and_energy_shield1",
-      "additional_text": "<gold>{第 1 点}（共 69 点，约 2 级）"
+      "id": "attack_speed25",
+      "additional_text": "<gold>{第 1 点}（共 69 点，约 2 级）\n1.0 新换的起手点：起点旁这一串 4 个攻击伤害小点共 +36%，头 4 点全拿。"
     },
     {
-      "id": "dexterity1",
-      "additional_text": "<gold>{第 2 点}（共 69 点，约 3 级）\n选 <green>{敏捷 Dexterity}"
+      "id": "attack_speed27",
+      "additional_text": "<gold>{第 2 点}（共 69 点，约 3 级）"
     },
     {
-      "id": "dexterity2",
-      "additional_text": "<gold>{第 3 点}（共 69 点，约 4 级）\n选 <blue>{智慧 Intelligence}"
+      "id": "attack_damage1",
+      "additional_text": "<gold>{第 3 点}（共 69 点，约 4 级）"
     },
     {
-      "id": "dexterity3",
-      "additional_text": "<gold>{第 4 点}（共 69 点，约 5 级）\n选 <green>{敏捷 Dexterity}"
+      "id": "attack_damage3",
+      "additional_text": "<gold>{第 4 点}（共 69 点，约 5 级）"
     },
     {
-      "id": "dexterity4_",
-      "additional_text": "<gold>{第 5 点}（共 69 点，约 6 级）\n选 <red>{力量 Strength}"
+      "id": "shadow_monk_notable1",
+      "additional_text": "<gold>{第 5 点}（共 69 点，约 6 级）"
     },
     {
-      "id": "dexterity5",
+      "id": "intelligence5",
       "additional_text": "<gold>{第 6 点}（共 69 点，约 7 级）\n选 <red>{力量 Strength}"
     },
     {
-      "id": "dexterity6",
+      "id": "intelligence9",
       "additional_text": "<gold>{第 7 点}（共 69 点，约 8 级）\n选 <blue>{智慧 Intelligence}"
     },
     {
+      "id": "intelligence10",
+      "additional_text": "<gold>{第 8 点}（共 69 点，约 8 级）\n选 <green>{敏捷 Dexterity}"
+    },
+    {
+      "id": "dexterity6",
+      "additional_text": "<gold>{第 9 点}（共 69 点，约 8 级）\n选 <blue>{智慧 Intelligence}"
+    },
+    {
       "id": "attributes28",
-      "additional_text": "<gold>{第 8 点}（共 69 点，约 8 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 10 点}（共 69 点，约 9 级）\n选 <green>{敏捷 Dexterity}"
     },
     {
       "id": "intelligence7",
-      "additional_text": "<gold>{第 9 点}（共 69 点，约 8 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 11 点}（共 69 点，约 10 级）\n选 <red>{力量 Strength}"
     },
     {
-      "id": "jewel_slot1961",
-      "additional_text": "<gold>{第 10 点}（共 69 点，约 9 级）\n珠宝插槽：有珠宝就塞，没有也是必经之路。"
+      "id": "attributes41",
+      "additional_text": "<gold>{第 12 点}（共 69 点，约 11 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "dexterity44",
-      "level_interval": [
-        1,
-        27
-      ],
-      "additional_text": "<gold>{第 11 点}（共 69 点，约 10 级）\n选 <red>{力量 Strength}\n<red>{28 级转盾墙时洗掉}（通向 空掌之术/空明之掌 Hollow Palm Technique 的过路点）。"
+      "additional_text": "<gold>{第 13 点}（共 69 点，约 11 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "dexterity43",
-      "level_interval": [
-        1,
-        27
-      ],
-      "additional_text": "<gold>{第 12 点}（共 69 点，约 11 级）\n选 <red>{力量 Strength}\n<red>{28 级转盾墙时洗掉}（通向 空掌之术/空明之掌 Hollow Palm Technique 的过路点）。"
+      "additional_text": "<gold>{第 14 点}（共 69 点，约 11 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "passive_keystone_hollow_palm_technique",
@@ -66,242 +66,226 @@
         1,
         27
       ],
-      "additional_text": "<gold>{第 13 点}（共 69 点，约 11 级）\n从起点走到这里最少 13 个天赋点：两本任务书都拿了，约 11 级就能点。\n点出后<red>{脱掉长杖}：武器组 I 双手都空着才生效，魔符放武器组 II。杖子面板伤害（物理加元素）平均 30 以上的，可以晚几点再点。\n<red>{28 级转盾墙时洗掉}（连同通向它的两个属性点，共 3 点）。"
+      "additional_text": "<gold>{第 15 点}（共 69 点，约 12 级）\n本文先拿起点旁的 4 个攻击伤害小点，所以它是第 15 点，约 12 级。（只想最早空手：最短 13 点，11 级。）\n点出后<red>{脱掉长杖}：武器组 I 双手都空着才生效，魔符放武器组 II。杖子面板伤害（物理加元素）平均 30 以上的，可以晚几点再点。\n<red>{28 级转盾墙时洗掉}：只洗这 1 点，通向它的属性点留着（它们是去 砥砺之刃/锋芒之目 Honed Blade 的路）。"
     },
     {
-      "id": "attack41__",
-      "additional_text": "<gold>{第 14 点}（共 69 点，约 11 级）"
+      "id": "attributes75",
+      "additional_text": "<gold>{第 16 点}（共 69 点，约 13 级）\n选 <red>{力量 Strength}\n从这一点到 砥砺之刃/锋芒之目 Honed Blade 的 5 个属性点全选力量：盾墙和塔盾都要力量。"
     },
     {
-      "id": "attack42",
-      "additional_text": "<gold>{第 15 点}（共 69 点，约 12 级）"
+      "id": "attributes35",
+      "additional_text": "<gold>{第 17 点}（共 69 点，约 14 级）\n选 <red>{力量 Strength}"
     },
     {
-      "id": "attack43",
-      "additional_text": "<gold>{第 16 点}（共 69 点，约 13 级）"
-    },
-    {
-      "id": "attack45",
-      "additional_text": "<gold>{第 17 点}（共 69 点，约 14 级）"
-    },
-    {
-      "id": "shadow_monk_notable2",
-      "additional_text": "<gold>{第 18 点}（共 69 点，约 15 级）"
-    },
-    {
-      "id": "area_attacks44",
-      "additional_text": "<gold>{第 19 点}（共 69 点，约 16 级）"
-    },
-    {
-      "id": "area_attacks47",
-      "additional_text": "<gold>{第 20 点}（共 69 点，约 17 级）"
-    },
-    {
-      "id": "area_attacks48",
-      "additional_text": "<gold>{第 21 点}（共 69 点，约 18 级）"
-    },
-    {
-      "id": "area_attacks58",
-      "additional_text": "<gold>{第 22 点}（共 69 点，约 19 级）"
-    },
-    {
-      "id": "attack22",
-      "additional_text": "<gold>{第 23 点}（共 69 点，约 20 级）"
-    },
-    {
-      "id": "attack_speed5",
-      "additional_text": "<gold>{第 24 点}（共 69 点，约 21 级）"
-    },
-    {
-      "id": "attack_speed30",
-      "additional_text": "<gold>{第 25 点}（共 69 点，约 21 级）"
-    },
-    {
-      "id": "dexterity10",
-      "additional_text": "<gold>{第 26 点}（共 69 点，约 21 级）\n选 <red>{力量 Strength}"
-    },
-    {
-      "id": "dexterity11",
-      "additional_text": "<gold>{第 27 点}（共 69 点，约 22 级）\n选 <red>{力量 Strength}\n从这一点起属性点全选力量：盾墙和塔盾都要力量。"
-    },
-    {
-      "id": "dexterity39",
-      "additional_text": "<gold>{第 28 点}（共 69 点，约 23 级）\n选 <red>{力量 Strength}"
-    },
-    {
-      "id": "dexterity40",
-      "additional_text": "<gold>{第 29 点}（共 69 点，约 24 级）\n选 <red>{力量 Strength}"
-    },
-    {
-      "id": "dexterity42",
-      "additional_text": "<gold>{第 30 点}（共 69 点，约 25 级）\n选 <red>{力量 Strength}"
+      "id": "attributes22_",
+      "additional_text": "<gold>{第 18 点}（共 69 点，约 15 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "dexterity41",
-      "additional_text": "<gold>{第 31 点}（共 69 点，约 25 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 19 点}（共 69 点，约 16 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "attributes26",
-      "additional_text": "<gold>{第 32 点}（共 69 点，约 25 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 20 点}（共 69 点，约 17 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "attack18",
-      "additional_text": "<gold>{第 33 点}（共 69 点，约 26 级）"
+      "additional_text": "<gold>{第 21 点}（共 69 点，约 18 级）"
     },
     {
       "id": "mana_leech2",
+      "additional_text": "<gold>{第 22 点}（共 69 点，约 19 级）"
+    },
+    {
+      "id": "accuracy30",
+      "additional_text": "<gold>{第 23 点}（共 69 点，约 20 级）\n1.0 里顶替 Serrated Edges 的点：击中稀有和传奇敌人的伤害 +50%。越早点越好，空掌后面的路直接通到它。\n论坛帖 view-thread/4022589 报告：非战士放盾墙时，点了任意一个带条件的击中类核心天赋且条件满足，震碎伤害约 4 倍（不叠加）。<red>{未证实}：0.5.5 时的帖子，没有官方回复；这个点是 1.0 新天赋，按同类条件推的。只对稀有和传奇怪生效。"
+    },
+    {
+      "id": "attack41__",
+      "additional_text": "<gold>{第 24 点}（共 69 点，约 21 级）"
+    },
+    {
+      "id": "attack42",
+      "additional_text": "<gold>{第 25 点}（共 69 点，约 21 级）"
+    },
+    {
+      "id": "attack43",
+      "additional_text": "<gold>{第 26 点}（共 69 点，约 21 级）"
+    },
+    {
+      "id": "attack45",
+      "additional_text": "<gold>{第 27 点}（共 69 点，约 22 级）"
+    },
+    {
+      "id": "area_attacks44",
+      "additional_text": "<gold>{第 28 点}（共 69 点，约 23 级）"
+    },
+    {
+      "id": "area_attacks47",
+      "additional_text": "<gold>{第 29 点}（共 69 点，约 24 级）"
+    },
+    {
+      "id": "area_attacks48",
+      "additional_text": "<gold>{第 30 点}（共 69 点，约 25 级）"
+    },
+    {
+      "id": "area_attacks58",
+      "additional_text": "<gold>{第 31 点}（共 69 点，约 25 级）"
+    },
+    {
+      "id": "attack22",
+      "additional_text": "<gold>{第 32 点}（共 69 点，约 25 级）"
+    },
+    {
+      "id": "attack_speed5",
+      "additional_text": "<gold>{第 33 点}（共 69 点，约 26 级）"
+    },
+    {
+      "id": "attack_speed30",
       "additional_text": "<gold>{第 34 点}（共 69 点，约 27 级）"
     },
     {
-      "id": "attack17",
+      "id": "attack24",
       "additional_text": "<gold>{第 35 点}（共 69 点，约 28 级）"
     },
     {
-      "id": "melee31",
-      "additional_text": "<gold>{转盾墙时补 1/3}（约 28 级）\n找 黑衣幽灵 The Hooded One 洗掉 空掌之术/空明之掌 Hollow Palm Technique 和通向它的两个属性点，洗回来的 3 点投这一圈（锯齿刀锋/锯齿锋缘 Serrated Edges、击杀回血 Life on Kill、死而复生/由死复生 Life from Death）。"
+      "id": "attack27",
+      "additional_text": "<gold>{转盾墙时补 1/1}（约 28 级）\n找 黑衣幽灵 The Hooded One 洗掉 空掌之术/空明之掌 Hollow Palm Technique（只洗它 1 点），洗回来的点投这里（杀手本能 Killer Instinct）。"
     },
     {
-      "id": "life_on_kill2",
-      "additional_text": "<gold>{转盾墙时补 2/3}（约 28 级）\n找 黑衣幽灵 The Hooded One 洗掉 空掌之术/空明之掌 Hollow Palm Technique 和通向它的两个属性点，洗回来的 3 点投这一圈（锯齿刀锋/锯齿锋缘 Serrated Edges、击杀回血 Life on Kill、死而复生/由死复生 Life from Death）。"
-    },
-    {
-      "id": "life_on_kill14",
-      "additional_text": "<gold>{转盾墙时补 3/3}（约 28 级）\n找 黑衣幽灵 The Hooded One 洗掉 空掌之术/空明之掌 Hollow Palm Technique 和通向它的两个属性点，洗回来的 3 点投这一圈（锯齿刀锋/锯齿锋缘 Serrated Edges、击杀回血 Life on Kill、死而复生/由死复生 Life from Death）。"
-    },
-    {
-      "id": "physical47",
+      "id": "life_on_kill1",
       "additional_text": "<gold>{第 36 点}（共 69 点，约 29 级）"
     },
     {
-      "id": "physical46",
+      "id": "life_on_kill14",
       "additional_text": "<gold>{第 37 点}（共 69 点，约 30 级）"
     },
     {
-      "id": "physical49",
+      "id": "physical47",
       "additional_text": "<gold>{第 38 点}（共 69 点，约 30 级）"
     },
     {
-      "id": "physical40",
+      "id": "physical46",
       "additional_text": "<gold>{第 39 点}（共 69 点，约 30 级）"
     },
     {
-      "id": "attack13_",
+      "id": "physical49",
       "additional_text": "<gold>{第 40 点}（共 69 点，约 31 级）"
     },
     {
-      "id": "attack14",
+      "id": "physical40",
       "additional_text": "<gold>{第 41 点}（共 69 点，约 32 级）"
     },
     {
-      "id": "attack16",
-      "additional_text": "<gold>{第 42 点}（共 69 点，约 33 级）"
-    },
-    {
-      "id": "dexterity38",
-      "additional_text": "<gold>{第 43 点}（共 69 点，约 34 级）\n选 <red>{力量 Strength}"
-    },
-    {
-      "id": "attack51",
-      "additional_text": "<gold>{第 44 点}（共 69 点，约 35 级）"
-    },
-    {
-      "id": "attack50",
-      "additional_text": "<gold>{第 45 点}（共 69 点，约 36 级）"
-    },
-    {
-      "id": "attack46",
-      "additional_text": "<gold>{第 46 点}（共 69 点，约 37 级）"
-    },
-    {
-      "id": "attributes27",
-      "additional_text": "<gold>{第 47 点}（共 69 点，约 38 级）\n选 <red>{力量 Strength}"
-    },
-    {
-      "id": "daze_3",
-      "additional_text": "<gold>{第 48 点}（共 69 点，约 38 级）"
-    },
-    {
-      "id": "daze_8",
-      "additional_text": "<gold>{第 49 点}（共 69 点，约 38 级）"
-    },
-    {
-      "id": "daze_2",
-      "additional_text": "<gold>{第 50 点}（共 69 点，约 39 级）"
-    },
-    {
       "id": "intelligence66",
-      "additional_text": "<gold>{第 51 点}（共 69 点，约 40 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 42 点}（共 69 点，约 33 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "chaos4",
-      "additional_text": "<gold>{第 52 点}（共 69 点，约 41 级）"
+      "additional_text": "<gold>{第 43 点}（共 69 点，约 34 级）"
     },
     {
       "id": "chaos6",
-      "additional_text": "<gold>{第 53 点}（共 69 点，约 42 级）"
+      "additional_text": "<gold>{第 44 点}（共 69 点，约 35 级）"
     },
     {
       "id": "chaos35",
-      "additional_text": "<gold>{第 54 点}（共 69 点，约 43 级）"
+      "additional_text": "<gold>{第 45 点}（共 69 点，约 36 级）\n上面那个论坛帖的名单里有它：条件是目标身上有异常状态。"
     },
     {
       "id": "intelligence25",
-      "additional_text": "<gold>{第 55 点}（共 69 点，约 44 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 46 点}（共 69 点，约 37 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "dexterity9",
-      "additional_text": "<gold>{第 56 点}（共 69 点，约 45 级）\n选 <red>{力量 Strength}"
+      "additional_text": "<gold>{第 47 点}（共 69 点，约 38 级）\n选 <red>{力量 Strength}"
     },
     {
       "id": "area_attacks53",
-      "additional_text": "<gold>{第 57 点}（共 69 点，约 46 级）"
+      "additional_text": "<gold>{第 48 点}（共 69 点，约 38 级）"
     },
     {
       "id": "area_attacks55",
-      "additional_text": "<gold>{第 58 点}（共 69 点，约 47 级）"
+      "additional_text": "<gold>{第 49 点}（共 69 点，约 38 级）"
     },
     {
       "id": "area_attacks57_",
-      "additional_text": "<gold>{第 59 点}（共 69 点，约 48 级）"
+      "additional_text": "<gold>{第 50 点}（共 69 点，约 39 级）"
     },
     {
-      "id": "Sprint7",
+      "id": "physical5",
+      "additional_text": "<gold>{第 51 点}（共 69 点，约 40 级）"
+    },
+    {
+      "id": "physical1",
+      "additional_text": "<gold>{第 52 点}（共 69 点，约 41 级）"
+    },
+    {
+      "id": "physical2",
+      "additional_text": "<gold>{第 53 点}（共 69 点，约 42 级）"
+    },
+    {
+      "id": "physical32__",
+      "additional_text": "<gold>{第 54 点}（共 69 点，约 43 级）"
+    },
+    {
+      "id": "knockback1",
+      "additional_text": "<gold>{第 55 点}（共 69 点，约 44 级）"
+    },
+    {
+      "id": "knockback3",
+      "additional_text": "<gold>{第 56 点}（共 69 点，约 45 级）"
+    },
+    {
+      "id": "knockback18",
+      "additional_text": "<gold>{第 57 点}（共 69 点，约 46 级）"
+    },
+    {
+      "id": "dexterity59",
+      "additional_text": "<gold>{第 58 点}（共 69 点，约 47 级）\n选 <red>{力量 Strength}"
+    },
+    {
+      "id": "dexterity58",
+      "additional_text": "<gold>{第 59 点}（共 69 点，约 48 级）\n选 <red>{力量 Strength}"
+    },
+    {
+      "id": "melee27",
       "additional_text": "<gold>{第 60 点}（共 69 点，约 48 级）"
     },
     {
-      "id": "Sprint3",
+      "id": "melee13",
       "additional_text": "<gold>{第 61 点}（共 69 点，约 48 级）"
     },
     {
-      "id": "Sprint4",
+      "id": "melee14_",
       "additional_text": "<gold>{第 62 点}（共 69 点，约 48 级）"
     },
     {
-      "id": "Sprint9_",
+      "id": "melee38",
       "additional_text": "<gold>{第 63 点}（共 69 点，约 48 级）"
     },
     {
-      "id": "attack24",
+      "id": "Sprint7",
       "additional_text": "<gold>{第 64 点}（共 69 点，约 49 级）"
     },
     {
-      "id": "attack27",
+      "id": "Sprint3",
       "additional_text": "<gold>{第 65 点}（共 69 点，约 50 级）"
     },
     {
-      "id": "dexterity36",
-      "additional_text": "<gold>{第 66 点}（共 69 点，约 51 级）\n选 <red>{力量 Strength}"
+      "id": "Sprint4",
+      "additional_text": "<gold>{第 66 点}（共 69 点，约 51 级）"
     },
     {
-      "id": "blind5",
+      "id": "Sprint9_",
       "additional_text": "<gold>{第 67 点}（共 69 点，约 52 级）"
     },
     {
-      "id": "blind7",
+      "id": "melee26",
       "additional_text": "<gold>{第 68 点}（共 69 点，约 53 级）"
     },
     {
-      "id": "blind10",
+      "id": "melee16",
       "additional_text": "<gold>{第 69 点}（共 69 点，约 54 级）"
     },
     {
@@ -310,7 +294,7 @@
     },
     {
       "id": "AscendancyMonk1Notable7",
-      "additional_text": "<gold>{第一次升华 · 丝克玛试炼 Trial of the Sekhemas}\n获得技能 空无型态/虚空魅影 Hollow Form。\n28 级转盾墙后，把 盾墙 Shield Wall 插进 Hollow Form 里用它来放：出手速度跟 Hollow Form 走，而它按武器攻速出手，所以右手要快武器。\nPoB2 数据：引导近战攻击，单手锤和长矛都能用；每个幻象把插在里面的近战攻击放一次；代价是攻速总降 30%、伤害总降 15%。\n不需要暴击球 Power Charge：消耗一个会一次出 3 个幻象（3 道墙），但盾墙同时最多 2 道，多出来的白放，还多收魔力。通向这个点的小点（获得暴击球时 10% 几率多拿一个）只是过路点。\n格子：一开始只有 2 格（社区攻略：36 级 3 格，间章 4 格，90 级 5 格）。第一格盾墙；第二格放 震地 Earthquake（要单手锤，分身立墙后自己把墙震碎）或一颗盾墙的辅助。"
+      "additional_text": "<gold>{第一次升华 · 丝克玛试炼 Trial of the Sekhemas}\n获得技能 空无型态/虚空魅影 Hollow Form。\n28 级转盾墙后，把 盾墙 Shield Wall 插进 Hollow Form 里用它来放：出手速度跟 Hollow Form 走，而它按武器攻速出手，所以右手要快武器。\nPoB2 数据：引导近战攻击，单手锤和长矛都能用；每个幻象把插在里面的近战攻击放一次；代价是攻速总降 30%、伤害总降 15%。\n不需要暴击球 Power Charge：1.0 起使用 Hollow Form 期间本来就拿不到暴击球。事先攒了球的话，消耗一个会一次出 3 个幻象（3 道墙），但盾墙同时最多 2 道，多出来的白放。通向这个点的小点只是过路点。\n格子：一开始只有 2 格（社区攻略：36 级 3 格，间章 4 格，90 级 5 格）。第一格盾墙；第二格放 震地 Earthquake（要单手锤，分身立墙后自己把墙震碎）或一颗盾墙的辅助。"
     },
     {
       "id": "AscendancyMonk1Small8",
@@ -324,7 +308,7 @@
   "skills": [
     {
       "id": "Metadata/Items/Gems/SkillGemGlacialCascade",
-      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n主输出。\n最低 1 级未切割技能宝石。手里有更高级的未切割技能宝石先升它，主线升到 6 级（敏捷、智慧各 20）。\n点出 空掌之术/空明之掌 Hollow Palm Technique 后脱掉长杖，空手继续用它；空手的基础伤害只看技能宝石的等级。\n<red>{转盾墙时下掉}。",
+      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n主输出。\n手里有更高级的未切割技能宝石先升它，主线升到 6 级（敏捷、智慧各 20）。\n点出 空掌之术/空明之掌 Hollow Palm Technique 后脱掉长杖，空手继续用它；空手的基础伤害只看技能宝石的等级。\n<red>{转盾墙时下掉}。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
@@ -338,7 +322,7 @@
     },
     {
       "id": "Metadata/Items/Gem/SkillGemFrozenLocus",
-      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n清怪主力，也是位移。\n最低 1 级未切割技能宝石。主线升到 5 级（敏捷、智慧各 17）。\n贴脸放下冰晶，人会自动往后跳；再用冰刺的末端把冰晶引爆。\n<red>{转盾墙时下掉}。",
+      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n清怪主力，也是位移。\n主线升到 5 级（敏捷、智慧各 17）。\n贴脸放下冰晶，人会自动往后跳；再用冰刺的末端把冰晶引爆。\n<red>{转盾墙时下掉}。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
@@ -352,7 +336,7 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemFrostBomb",
-      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n上曝露（抗性 −20%），打 Boss 全程续着。\n最低 1 级未切割技能宝石。5 级宝石版要 28 智慧，不够就停在 4 级，不影响它上曝露。\n开怪第一手，打 Boss 全程续着。\n<red>{转盾墙时下掉}。",
+      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n上曝露（抗性 −20%），打 Boss 全程续着。\n5 级宝石版要 28 智慧，不够就停在 4 级，不影响它上曝露。\n开怪第一手，打 Boss 全程续着。\n<red>{转盾墙时下掉}。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemStripAway",
@@ -362,7 +346,7 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfIce",
-      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n清怪：击碎被冰冻的敌人时冰爆。\n最低 4 级未切割精魂宝石（角色 10 级）。占 30 精魂（第一章打迷雾之王给）。\n<red>{转盾墙时关掉}，换成 灰烬之捷 Herald of Ash。",
+      "additional_text": "<gold>{冰刺期：转盾墙之前用，转型时下掉}\n清怪：击碎被冰冻的敌人时冰爆。\n占 30 精魂（第一章打迷雾之王给）。\n<red>{转盾墙时关掉}，换成 灰烬之捷 Herald of Ash。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -376,7 +360,7 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemWolfPounce",
-      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期赶路；盾墙期是起手技，跳上去自动挂印记。\n最低 3 级未切割技能宝石（角色 6 级），3 级时力量、智慧各要 9。要变狼，靠武器组 II 的魔符。\n转盾墙后：跳上去砸地（猛击 Slam，能碎墙），自动给最高稀有度的敌人挂印记。",
+      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期赶路；盾墙期是起手技，跳上去自动挂印记。\n要变狼，靠武器组 II 的魔符。\n转盾墙后：跳上去砸地（猛击 Slam，能碎墙），自动给最高稀有度的敌人挂印记。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMarkOfSiphoning",
@@ -384,17 +368,17 @@
         },
         {
           "id": "Metadata/Items/Gem/SupportGemSingleOut",
-          "additional_text": "第 2 孔。要 2 级未切割辅助宝石。转盾墙后再插：让物理伤害击破护甲。"
+          "additional_text": "第 2 孔。要 2 级未切割辅助宝石。转盾墙后再插：被标记的敌人受到的破甲量提高 30%（1.0 改的）。"
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemInfernalCry",
-      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期打 Boss 多一段爆发；盾墙期是第二个碎墙战吼。\n最低 3 级未切割技能宝石（角色 6 级），3 级时要 14 力量。不用追等级。学了 Fortifying Cry（9 级技能宝石）以后由它顶替。\n转盾墙后和熊吼交替着碎墙（冷却 8 秒）。"
+      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期打 Boss 多一段爆发；盾墙期是第二个碎墙战吼。\n不用追等级。学了 Fortifying Cry（9 级技能宝石）以后由它顶替。\n转盾墙后和熊吼交替着碎墙（冷却 8 秒）。"
     },
     {
       "id": "Metadata/Items/Gems/SkillGemFerociousRoar",
-      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期一吼把怒气拉满；盾墙期是主力碎墙手段。\n最低 7 级未切割技能宝石（角色 22 级），7 级时力量、智慧各要 24。要变熊，同样靠武器组 II 的魔符。技能宝石升级的优先级仅次于盾墙；升 8 级要 28 智慧，不够就不升，它的作用不靠等级。\n附近有敌人时立刻获得怒气（对着 Boss 吼一下直接满），之后的攻击带破甲；冷却 8 秒。\n转盾墙后：先立墙，再吼。",
+      "additional_text": "<gold>{全程：两个阶段都用}\n冰刺期一吼把怒气拉满；盾墙期是主力碎墙手段。\n要变熊，同样靠武器组 II 的魔符。技能宝石升级的优先级仅次于盾墙；升 8 级要 28 智慧，不够就不升，它的作用不靠等级。\n附近有敌人时立刻获得怒气（对着 Boss 吼一下直接满），之后的攻击带破甲；冷却 8 秒。\n转盾墙后：先立墙，再吼。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemRagingCry",
@@ -412,7 +396,7 @@
     },
     {
       "id": "Metadata/Items/Gem/SkillGemShieldWall",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n主输出。\n最低 7 级未切割技能宝石（角色 22 级），7 级时要 41 力量。必须装备盾牌。未切割技能宝石每高一级就给它升一级，所有棱镜也给它。\n伤害只看盾牌护甲（每 15 点护甲 5–7 点物理），不吃武器。被你自己的猛击 Slam、战吼 Warcry 或 重盾冲锋 Shield Charge 震碎时伤害总增 100%，宝石每 1% 品质再 +2%。\n宝石等级要的力量：7 级 41，8 级 48，9 级 57，10 级 65，11 级 74，12 级 82，13 级 92。\n<gold>{升华后}：把它放进 空无型态/虚空魅影 Hollow Form 的第一格，出手速度跟武器攻速走。辅助改插 Hollow Form 的格子，顺序不变；这颗宝石自己的孔就闲置了。",
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n主输出。\n必须装备盾牌。未切割技能宝石每高一级就给它升一级，所有棱镜也给它。\n伤害只看盾牌护甲（每 15 点护甲 5–7 点物理），不吃武器。被你自己的猛击 Slam、战吼 Warcry 或 重盾冲锋 Shield Charge 震碎时伤害总增 100%，宝石每 1% 品质再 +2%。\n宝石等级要的力量：7 级 41，8 级 48，9 级 57，10 级 65，11 级 74，12 级 82，13 级 92。\n<gold>{升华后}：把它放进 空无型态/虚空魅影 Hollow Form 的第一格，出手速度跟武器攻速走。辅助改插 Hollow Form 的格子，顺序不变；这颗宝石自己的孔就闲置了。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
@@ -428,7 +412,7 @@
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "additional_text": "第 3 孔。主线的第一个三孔就给盾墙。没有 2 级辅助宝石时先用 I。"
+          "additional_text": "第 3 孔。主线的第一个三孔就给盾墙。没有 2 级辅助宝石时先用 I。1.0 起是攻击速度 +20%（之前 +25%）。"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombat",
@@ -438,7 +422,7 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemShockwaveTotem",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n自动碎墙：图腾砸地是猛击，替你把墙震碎。\n最低 3 级未切割技能宝石（角色 6 级），3 级时要 14 力量。伤害很低，不用追等级，也不用配伤害辅助。冰刺期没有墙可碎，转型时再学。\n放在目标侧面；一根 12 秒，同时只能有 1 根。砸地频率是武器攻速的一半，所以右手要拿快武器。",
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n自动碎墙：图腾砸地是猛击，替你把墙震碎。\n伤害很低，不用追等级，也不用配伤害辅助。冰刺期没有墙可碎，转型时再学。\n放在目标侧面；一根 12 秒，同时只能有 1 根。砸地频率是武器攻速的一半，所以右手要拿快武器。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemAncestralUrgency",
@@ -448,7 +432,7 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n清怪补伤害；转型时顶替 Herald of Ice。\n最低 4 级未切割精魂宝石（角色 10 级）。占 30 精魂。主线用莫顿挖石场赛季奖励的那颗精魂宝石。",
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n清怪补伤害；转型时顶替 Herald of Ice。\n占 30 精魂。主线用莫顿挖石场赛季奖励的那颗精魂宝石。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -458,7 +442,7 @@
     },
     {
       "id": "Metadata/Items/Gem/SkillGemFortifyingCry",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n第三个战吼：给守护，并顶替 Infernal Cry 的位置。\n最低 9 级未切割技能宝石（角色 31 级），9 级时要 57 力量。9 级技能宝石和盾墙升 9 级抢同一颗：先给盾墙，第二颗再学它。\n给自己一层守护 Guard；之后盾牌攻击造成伤害时触发盾波 Shield Wave。",
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n第三个战吼：给守护，并顶替 Infernal Cry 的位置。\n9 级技能宝石和盾墙升 9 级抢同一颗：先给盾墙，第二颗再学它。\n给自己一层守护 Guard；之后盾牌攻击造成伤害时触发盾波 Shield Wave。",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemRagingCry",
@@ -466,21 +450,17 @@
         },
         {
           "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-          "additional_text": "第 2 孔。要 2 级未切割辅助宝石。"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemEnragedWarcry",
-          "additional_text": "第 3 孔。文档配置：消耗怒气跳过战吼冷却。"
+          "additional_text": "第 2 孔。要 2 级未切割辅助宝石。1.0 改为：获得 30% 伤害的额外物理伤害，元素伤害总降 50%。"
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemShieldCharge",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n可选：位移兼碎墙。\n最低 3 级未切割技能宝石（角色 6 级），3 级时要 14 力量。有多余的技能宝石再学。右手是锤的话可以改学 Leap Slam。"
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n可选：位移兼碎墙。\n有多余的技能宝石再学。右手是锤的话可以改学 Leap Slam。"
     },
     {
       "id": "Metadata/Items/Gem/SkillGemScavengedPlating",
-      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n可选：完全击破敌人护甲时给自己叠护甲。\n最低 4 级未切割精魂宝石（角色 10 级）。要第二个 +30 精魂（第三章 Ignagduk）和一颗未切割精魂宝石。"
+      "additional_text": "<gold>{盾墙期：转盾墙之后用}\n可选：完全击破敌人护甲时给自己叠护甲。\n要第二个 +30 精魂（第三章 Ignagduk）和一颗未切割精魂宝石。"
     }
   ],
   "inventory_slots": [

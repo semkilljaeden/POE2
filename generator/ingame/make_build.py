@@ -5,10 +5,10 @@
 usage: make_build.py <generator dir> <output dir> [all]
 
 Every id is looked up, never typed by hand:
-  passives   -> stringId in PoB2 TreeData/0_5/tree.json   (PassiveSkills table id)
+  passives   -> "id" in GGG's passive-tree export 1.0.0  (PassiveSkills table id; loaded through treelib.py)
   gems       -> gameId   in PoB2 Data/Gems.lua            (BaseItemTypes id)
   inventory  -> id       in PoB2 Data/InventorySlots.lua  (Inventories table id)
-  ascendancy -> internalId of the "Martial Artist" ascendancy in tree.json
+  ascendancy -> id of the "Martial Artist" ascendancy in the same export
 """
 import sys, os, io, json, re
 
@@ -25,19 +25,13 @@ PREFIX = "武圣_冰刺转盾墙_28级"
 FALLBACK_NAMES = []
 
 # ----------------------------------------------------------------------------- data sources
-TREE = json.load(io.open(POB + "/TreeData/0_5/tree.json", encoding="utf-8"))
-TNODES = TREE["nodes"]
+TREE = G.TREE
+TNODES = {str(_k): _v for _k, _v in G.NODES.items()}
 STRING_IDS = {}
 for _k, _v in TNODES.items():
     if _v.get("stringId"):
         STRING_IDS.setdefault(_v["stringId"], []).append(int(_k))
-
-TADJ = {}
-for _k, _v in TNODES.items():
-    for _c in _v.get("connections", []):
-        a, b = int(_k), int(_c["id"])
-        TADJ.setdefault(a, set()).add(b)
-        TADJ.setdefault(b, set()).add(a)
+TADJ = G.ADJ
 
 GEMS = {}
 _txt = io.open(POB + "/Data/Gems.lua", encoding="utf-8").read()
@@ -62,8 +56,8 @@ def find_ascendancy(name):
 
     def walk(o):
         if isinstance(o, dict):
-            if o.get("name") == name and o.get("internalId"):
-                hits.append(o["internalId"])
+            if o.get("name") == name and (o.get("internalId") or o.get("id")):
+                hits.append(o.get("internalId") or o["id"])
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -162,7 +156,7 @@ def passive_note(i, tree):
     kind, when, nid, attr = P.PLAN[i]
     lines = []
     lv = when if kind in ("L", "R") else P.BOOKS[when][2]
-    refund_line = ("找 " + HOODED + " 洗掉 " + NT(HOLLOW_PALM) + " 和通向它的两个属性点，洗回来的 3 点投这一圈（"
+    refund_line = ("找 " + HOODED + " 洗掉 " + NT(HOLLOW_PALM) + "（只洗它 1 点），洗回来的点投这里（"
                    + "、".join(NT(n) for k, w, n, a in P.PLAN if k == "R") + "）。")
     if tree:
         nums, total = spend_numbers()
@@ -184,16 +178,22 @@ def passive_note(i, tree):
     if attr:
         en, tag = ATTR[attr]
         lines.append("选 " + colour(tag, attr + " " + en))
-    if nid == 21746:
-        lines.append("从这一点起属性点全选力量：盾墙和塔盾都要力量。")
-    if nid == 61834:
-        lines.append("珠宝插槽：有珠宝就塞，没有也是必经之路。")
+    if nid == 10364:
+        lines.append("1.0 新换的起手点：起点旁这一串 4 个攻击伤害小点共 +36%，头 4 点全拿。")
+    if nid == 33463:
+        lines.append("从这一点到 " + NT(P.HB) + " 的 5 个属性点全选力量：盾墙和塔盾都要力量。")
+    if nid == P.HB:
+        lines.append("1.0 里顶替 Serrated Edges 的点：击中稀有和传奇敌人的伤害 +50%。越早点越好，空掌后面的路直接通到它。")
+        lines.append("论坛帖 view-thread/4022589 报告：非战士放盾墙时，点了任意一个带条件的击中类核心天赋且条件满足，震碎伤害约 4 倍（不叠加）。"
+                     + red("未证实") + "：0.5.5 时的帖子，没有官方回复；这个点是 1.0 新天赋，按同类条件推的。只对稀有和传奇怪生效。")
+    if nid == 60138:
+        lines.append("上面那个论坛帖的名单里有它：条件是目标身上有异常状态。")
     if nid == HOLLOW_PALM:
-        lines.append("从起点走到这里最少 13 个天赋点：两本任务书都拿了，约 11 级就能点。")
+        lines.append("本文先拿起点旁的 4 个攻击伤害小点，所以它是第 15 点，约 12 级。（只想最早空手：最短 13 点，11 级。）")
         lines.append("点出后" + red("脱掉长杖") + "：武器组 I 双手都空着才生效，魔符放武器组 II。杖子面板伤害（物理加元素）平均 30 以上的，可以晚几点再点。")
-        lines.append(red("28 级转盾墙时洗掉") + "（连同通向它的两个属性点，共 3 点）。")
+        lines.append(red("28 级转盾墙时洗掉") + "：只洗这 1 点，通向它的属性点留着（它们是去 " + NT(P.HB) + " 的路）。")
     elif nid in P.REFUND:
-        lines.append(red("28 级转盾墙时洗掉") + "（通向 " + NT(HOLLOW_PALM) + " 的过路点）。")
+        lines.append(red("28 级转盾墙时洗掉") + "。")
     return NL.join(lines)
 
 
@@ -230,7 +230,7 @@ def build_ascendancy(tree=False):
           "获得技能 " + T("Hollow Form") + "。",
           "28 级转盾墙后，把 " + T("Shield Wall") + " 插进 Hollow Form 里用它来放：出手速度跟 Hollow Form 走，而它按武器攻速出手，所以右手要快武器。",
           "PoB2 数据：引导近战攻击，单手锤和长矛都能用；每个幻象把插在里面的近战攻击放一次；代价是攻速总降 30%、伤害总降 15%。",
-          "不需要暴击球 Power Charge：消耗一个会一次出 3 个幻象（3 道墙），但盾墙同时最多 2 道，多出来的白放，还多收魔力。通向这个点的小点（获得暴击球时 10% 几率多拿一个）只是过路点。",
+          "不需要暴击球 Power Charge：1.0 起使用 Hollow Form 期间本来就拿不到暴击球。事先攒了球的话，消耗一个会一次出 3 个幻象（3 道墙），但盾墙同时最多 2 道，多出来的白放。通向这个点的小点只是过路点。",
           "格子：一开始只有 2 格（社区攻略：36 级 3 格，间章 4 格，90 级 5 格）。第一格盾墙；第二格放 " + T("Earthquake") + "（要单手锤，分身立墙后自己把墙震碎）或一颗盾墙的辅助。"]
     wm = [t2,
           "阿良文档的选择：定身（冰冻、重晕等）敌人时叠“山之教诲”，攻击伤害总增 15%、晕眩门槛总增 50%；盾墙很容易把怪砸晕。",
@@ -586,31 +586,31 @@ def build_inventory_whole():
 HOW_LEVEL = "【怎么看】天赋、技能宝石、装备栏的提示按角色等级出现，鼠标悬停看备注。属性小点的备注写了选哪种属性。“任务书”是任务给的武器组天赋点，当普通点用。"
 HOW_TREE = ("【怎么看】全期版，什么都不跟角色等级走。天赋：整棵树一次显示，每个点备注的第一行写着它是第几点，"
             "手上有几个天赋点（任务书给的也算）就按编号点到第几号；属性小点的备注写了选哪种属性；"
-            "写着“洗掉”的 3 个点转盾墙时洗（它们会显示到 28 级，提前洗了不用理会）。"
+            "写着“洗掉”的那 1 个点（空掌）转盾墙时洗（它会显示到 28 级，提前洗了不用理会）。"
             "技能和辅助：每个技能备注的第一行写着阶段（冰刺期 / 盾墙期 / 全程），辅助的备注写着第几孔，有几个孔就从前往后插几颗。"
             "装备栏的备注按阶段写。")
 
 
 def build_doc(include_meta, with_asc=True, tree=False):
-    assert P.attrs_at(28)[0] == 72 and P.attrs_at(27)[0] == 82
-    assert P.attrs_at(10)[0] >= 14
+    assert P.attrs_at(10)[0] >= 14 and P.attrs_at(7)[0] >= 10
+    assert P.point_no(HOLLOW_PALM) == 15 and P.level_of(HOLLOW_PALM) == 12 and P.level_of(P.HB) == 20 and P.REFUND == [HOLLOW_PALM]
     # Shield Wall gem levels named in the notes must be wearable at that level (strength), and so must the 28 shield
     for lv, req in ((28, 48), (28, 42), (31, 57), (36, 65), (41, 74), (46, 82), (52, 92)):
         assert P.attrs_at(lv)[0] >= req, (lv, req, P.attrs_at(lv))
     d = [
-        "武圣 Martial Artist（" + T("Monk") + "）开荒：1–27 级 " + T("Glacial Cascade") + "（攒够 13 个天赋点、约 11 级点出 " + NT(HOLLOW_PALM)
-        + " 后空手打），28 级洗 3 点转 " + T("Shield Wall") + "。加点排到 54 级。",
+        "武圣 Martial Artist（" + T("Monk") + "）开荒：1–27 级 " + T("Glacial Cascade") + "（头 4 点拿起点旁的攻击伤害，第 15 点、约 12 级点出 " + NT(HOLLOW_PALM)
+        + " 后空手打，20 级点出 " + NT(P.HB) + "），28 级洗 1 点转 " + T("Shield Wall") + "。加点排到 54 级。天赋树是 1.0.0 的。",
         "",
         HOW_TREE if tree else HOW_LEVEL,
         "",
         "【28 级转型】The Dreadnought 第二遍刷到 Boss 房门口时回城：买或赌 " + T("Rampart Tower Shield") + "；找 " + HOODED
-        + " 洗掉空掌和通向它的两个属性点，改点 " + NT(36085) + " 那一圈；武器组 I 换单手锤或长矛加塔盾；学 " + T("Shield Wall") + "、"
+        + " 洗掉空掌这 1 点，改点 " + NT(56453) + "；武器组 I 换单手锤或长矛加塔盾；学 " + T("Shield Wall") + "、"
         + T("Shockwave Totem") + "、" + T("Herald of Ash") + "；下掉冰系的四个技能。",
         "",
         "【打 Boss】狼扑 Pounce 起手，贴脸立墙，熊吼 Ferocious Roar 震碎，再立墙用战吼震碎，然后放图腾并连点盾墙。",
         "",
         "【提前转】22–27 级也能转，技能和辅助不变：盾墙用 7 级以上的未切割技能宝石学（41 力量），盾用 " + T("Effigial Tower Shield")
-        + "，洗出来的 3 点先按编号往后点。",
+        + "，洗出来的 1 点按编号往后点。",
         "",
         "【升华】第一次点 " + NT(1739) + "，把盾墙插进 " + T("Hollow Form") + " 里放，出手速度跟武器攻速走。",
         "",
@@ -622,7 +622,7 @@ def build_doc(include_meta, with_asc=True, tree=False):
         d.append("【没写进技能列表的】Pounce、Ferocious Roar、Hollow Form 是 Meta 宝石，官方格式暂不支持；配法写在武器组 II 和盾墙的备注里。")
     if not with_asc:
         d += ["", "【测试版】这一版没有写 ascendancy 字段，用来确认升华前的武僧能不能被规划器正常识别；升华点仍然列在天赋里。"]
-    d += ["", "思路：大K、阿良良木夕；数值用 poe2brain 0.5.5 和 Path of Building 2 核对。"]
+    d += ["", "思路：大K、阿良良木夕；天赋用官方 1.0.0 天赋树数据、技能用 poe2brain 1.0 数据核对。"]
     name = "武圣 冰刺转盾墙 28级 - Martial Artist Glacial Cascade to Shield Wall"
     if tree:
         name += "（全树 · 全期版）"
@@ -778,7 +778,7 @@ def check_ids(doc, include_meta):
     seen = set()
     for p in doc["passives"]:
         if p["id"] not in STRING_IDS:
-            errs.append("passive id not in tree.json: " + p["id"])
+            errs.append("passive id not in the tree export: " + p["id"])
         elif len(STRING_IDS[p["id"]]) != 1:
             errs.append("ambiguous stringId: " + p["id"])
         if p["id"] in seen:

@@ -255,8 +255,8 @@ toc = ''.join('<a href="#%s">%s</a>' % (sid, TOC_SHORT.get(sid, t)) for sid, t, 
 opts = ''.join('<option value="%d">%d 级</option>' % (i, i) for i in range(1, 55))
 today = datetime.date(2026, 12, 6).isoformat()
 doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-       '<meta name="referrer" content="no-referrer"><title>武圣开荒：冰川之刺 28 级转盾墙（PoE2 0.5.5）</title><style>' + CSS + '</style></head>'
-       '<body class="n-both"><header class="top"><div class="wrap"><div class="eyebrow">Path of Exile 2 · 版本 0.5.5 · 整理于 ' + today + '</div>'
+       '<meta name="referrer" content="no-referrer"><title>武圣开荒：冰川之刺 28 级转盾墙（PoE2 1.0）</title><style>' + CSS + '</style></head>'
+       '<body class="n-both"><header class="top"><div class="wrap"><div class="eyebrow">Path of Exile 2 · 版本 1.0.0 · 整理于 ' + today + '</div>'
        '<h1>武圣开荒：冰川之刺起手，28 级转盾墙 <span class="en">Martial Artist · Glacial Cascade → Shield Wall</span></h1>'
        '<p class="sub">逐级加点、逐图要点、技能连法，名词中英对照；数据经 poe2brain 核对。</p>'
        '<div class="tools"><span>中文名显示<span class="seg" role="group" aria-label="中文名显示">'
@@ -406,7 +406,7 @@ window.addEventListener('load',function(){
         tp = g_tips.tips()
         h = ['<section id="s15"><h2><span class="n">15</span>附录：技能与辅助宝石说明</h2>',
              '<p>网页版里把鼠标悬停在技能或辅助宝石上会出现一段介绍。图片版没有悬停，所以全部列在这里。'
-             '类型、颜色、需求取自 poe2brain 的数据（版本 0.5.5）；说明文字是按技能说明写的中文概括，不是游戏内原文。</p>']
+             '类型、颜色、需求取自 poe2brain 的数据（版本 1.0.0）；说明文字是按技能说明写的中文概括，不是游戏内原文。</p>']
         for kind, label in (('skill', '主动技能'), ('spirit', '精魂技能'), ('support', '辅助宝石')):
             rows = [(g_core.chip(en), tp[en][1], tp[en][2]) for en, e in g_core.REG.items() if e['kind'] == kind and en in tp]
             if not rows:
@@ -442,13 +442,13 @@ window.addEventListener('load',function(){
         if m:
             secs[m.group(1)] = part
     pages = [(title, secs[sid]) for sid, title, _ in SECTIONS] + [('附录_技能与辅助宝石说明', appendix())]
-    title_block = ('<div class="ititle"><div class="eyebrow">Path of Exile 2 · 版本 0.5.5 · 整理于 ' + today + '</div>'
+    title_block = ('<div class="ititle"><div class="eyebrow">Path of Exile 2 · 版本 1.0.0 · 整理于 ' + today + '</div>'
                    '<h1>武圣开荒：冰川之刺起手，28 级转盾墙 <span class="en">Martial Artist · Glacial Cascade → Shield Wall</span></h1>'
                    '<p class="sub">逐级加点、逐图要点、技能连法，名词中英对照；数据经 poe2brain 核对。'
                    '图片版按章节分成 %d 部分；网页版里鼠标悬停才出现的技能和辅助宝石说明，汇总在最后的附录里。</p></div>' % len(pages))
     manifest = []
     for i, (title, part) in enumerate(pages):
-        run = ('<div class="runhead"><span>武圣开荒：冰川之刺起手，28 级转盾墙 · Path of Exile 2 版本 0.5.5</span>'
+        run = ('<div class="runhead"><span>武圣开荒：冰川之刺起手，28 级转盾墙 · Path of Exile 2 版本 1.0.0</span>'
                '<span>第 %d / %d 部分</span></div>' % (i + 1, len(pages)))
         fn = 'p%02d.html' % i
         with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f:

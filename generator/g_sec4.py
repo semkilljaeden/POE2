@@ -87,17 +87,18 @@ def sec_allgems():
 
 # ------------------------------------------------------------------ early switch (22-27)
 def _str_after(lv):
-    """Strength right after refunding the three points at this level (the two attribute points among them are Strength)."""
+    """Strength right after the refund at this level (attribute points among the refunded nodes are lost)."""
     lost = sum(5 for kind, when, nid, attr in P.PLAN if nid in P.REFUND and attr == '力量')
     return P.attrs_at(lv)[0] - lost
 
 
-def _next_points(lv, n=3):
-    """The next n planned points after level lv (what the refunded points are spent on when switching early)."""
+def _next_points(lv, n=None):
+    """The next planned points after level lv (what the refunded points are spent on when switching early)."""
+    n = n or len(P.REFUND)
     have = set(P.allocated_until(lv))
     out = []
     for kind, when, nid, attr in P.PLAN:
-        if kind == 'R' or nid in have or nid in P.REFUND:
+        if nid in have or nid in P.REFUND:
             continue
         out.append(nid)
         if len(out) == n:
@@ -108,14 +109,22 @@ def _next_points(lv, n=3):
 def early_switch():
     from g_sec1 import _sw_hit
     assert all(_str_after(lv) >= Z.attr_req(7, 100) for lv in range(22, 28)), [(_lv, _str_after(_lv)) for _lv in range(22, 28)]
+    assert P.level_of(P.HB) <= 22, 'Honed Blade must already be allocated at the earliest switch'
     eff = next(x for x in Z.SHIELDS if x[0] == 'Effigial Tower Shield')
     ram = next(x for x in Z.SHIELDS if x[0] == 'Rampart Tower Shield')
+    nref = len(P.REFUND)
     nxt = _next_points(25)
     fill = [nid for kind, when, nid, attr in P.PLAN if kind == 'R']
     a7, b7 = _sw_hit(7, 150, 0)
     a8, b8 = _sw_hit(8, 280, 20)
-    strs = '、'.join('%d 级 %d' % (lv, _str_after(lv)) for lv in (22, 23, 24)) + '，25–27 级 %d' % _str_after(25)
-    assert _str_after(25) == _str_after(26) == _str_after(27)
+    vals = [(lv, _str_after(lv)) for lv in range(22, 28)]
+    groups = []
+    for lv, v in vals:
+        if groups and groups[-1][2] == v:
+            groups[-1][1] = lv
+        else:
+            groups.append([lv, lv, v])
+    strs = '，'.join(('%d 级 %d' % (a, v)) if a == b else ('%d–%d 级 %d' % (a, b, v)) for a, b, v in groups)
     h = ['<h3 id="early">提前转：22–27 级任何时候（以 25 级为例）</h3>']
     h.append(p('技能和辅助宝石怎么配，和 28 级转完全一样：照“全期技能与辅助”里“盾墙期”和“全程”的卡片，从上往下插。不一样的只有手上的东西。下表只列差别，没列的步骤照上面的九步做。'))
     h.append(table(['', '28 级转（主线）', '25 级提前转'], [
@@ -126,17 +135,17 @@ def early_switch():
         ('盾', '{{s:Rampart Tower Shield}}（%d 级，%d 力量，白板 %d 护甲）' % (ram[2], ram[3], ram[4]),
          '{{s:Effigial Tower Shield}}（%d 级，%d 力量，白板 %d 护甲）。商店、赌、掉落里挑护甲最高的一面，做法一样：开孔塞 {{s:Iron Rune}}、打满品质。'
          '护甲 150 左右就能转，200 以上更舒服；28 级再换 Rampart。' % (eff[2], eff[3], eff[4])),
-        ('洗点后的力量', '72', '按本文的加点：%s。7 级盾墙和这面盾都够；26 级把盾墙升到 8 级要 48。' % strs),
-        ('天赋', '洗 %s，改点 %s' % (''.join('[[%d|s]]' % i for i in P.REFUND), ''.join('[[%d|s]]' % i for i in fill)),
-         '洗同样的 3 点。[[%d|s]] 要先点到 28 级那一点才连得上，所以洗出来的 3 点<b>先按加点顺序往后点</b>：25 级转就是 %s（原本 26、27、28 级的点），'
-         '之后升的 3 级再点 %s。别的等级转也是同一条规则：洗出来的点接着顺序往后点。' % (
-             fill[0], ''.join('[[%d|s]]' % i for i in nxt), ''.join('[[%d|s]]' % i for i in fill))),
+        ('力量', str(P.attrs_at(P.REFUND_LV)[0]), '按本文的加点：%s。7 级盾墙和这面盾都够；26 级把盾墙升到 8 级要 48，也够。' % strs),
+        ('天赋', '洗 %s，和 28 级那一点一起点出 %s' % (''.join('[[%d|s]]' % i for i in P.REFUND), ''.join('[[%d|s]]' % i for i in fill)),
+         '一样只洗 %s 这 %d 点。[[%d|s]] 在 %d 级就点好了，提前转不用为它做任何事。洗出来的点<b>接着加点顺序往后点</b>：25 级转就是 %s（原本 26 级的点），'
+         '之后每升一级照顺序往后点，等于整条顺序提前了 %d 点。别的等级转也是同一条规则。' % (
+             ''.join('[[%d|s]]' % i for i in P.REFUND), nref, P.HB, P.level_of(P.HB), ''.join('[[%d|s]]' % i for i in nxt), nref)),
         ('辅助宝石', '28 级时还要切 4 颗 1 级、1 颗 2 级', '一样的顺序，少几颗就按优先级：盾墙的辅助 → {{s:Raging Cry}} → {{s:Urgent Totems I}} → {{s:Mark of Siphoning}} → {{s:Mark for Death}} → {{s:Tireless}}。'
          '所以打算提前转的话，从 14 级起新拿到的辅助宝石更要留着别切。'),
         ('精魂宝石、三孔、棱镜', '一样', '一样：{{s:Herald of Ash}} 用挖石场那颗精魂宝石；骨坑的三孔和手里的棱镜都给盾墙。'),
         ('震碎时的单段伤害', '约 %d–%d（8 级宝石、280 护甲、20 品质）' % (round(a8), round(b8)),
          '约 %d–%d（7 级宝石、150 护甲、0 品质）。大约是 28 级转的一半，属正常；盾越好差得越少。' % (round(a7), round(b7))),
-        ('转完之后', '打尾王', '26 级：Tor Gul 的 8 级宝石给盾墙升级。28 级：换 {{s:Rampart Tower Shield}}，把 [[%d|s]] 那三点点上。' % fill[0]),
+        ('转完之后', '打尾王', '26 级：Tor Gul 的 8 级宝石给盾墙升级。28 级：换 {{s:Rampart Tower Shield}}。'),
     ], 'wide es'))
     h.append(ul([
         '<b>值不值得</b>：大K 的看法是提前转换不来通关速度（见“为什么 28 级才转”）。适合提前转的情况：已经捡到或赌到一面护甲不错的塔盾，或者冰刺的手法实在打不顺。',

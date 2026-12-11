@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Passive-tree diagrams drawn from PoB2 tree.json coordinates (via poe2brain's cache)."""
+"""Passive-tree diagrams drawn from the coordinates in GGG's passive-tree export (see treelib.py)."""
 import math
 from g_core import TREE, NODES, ADJ, node, esc
 
 START = 44683
-RADII = TREE['constants']['orbitRadii']
-ANGLES = TREE['constants']['orbitAnglesByOrbit']
+GROUPS = TREE['groups']
 
 
 def _main(i):
@@ -13,7 +12,7 @@ def _main(i):
     if n.get('ascendancyName') or n.get('isOnlyImage'):
         return False
     nm = n.get('name') or ''
-    if nm.endswith('Mastery'):
+    if nm.endswith('Mastery') or n.get('isMastery'):
         return False
     if n.get('classesStart') and i != START:
         return False
@@ -29,17 +28,26 @@ def _kind(i):
 def _edge_path(a, b, tx, ty, s):
     na, nb = NODES[a], NODES[b]
     x1, y1, x2, y2 = tx(na['x']), ty(na['y']), tx(nb['x']), ty(nb['y'])
+    centre = None
     if na.get('group') == nb.get('group') and na.get('orbit') == nb.get('orbit') and na.get('orbit', 0) > 0:
-        o = na['orbit']
-        r = RADII[o] * s
-        try:
-            a1 = ANGLES[o][na.get('orbitIndex', 0)]
-            a2 = ANGLES[o][nb.get('orbitIndex', 0)]
+        g = GROUPS.get(str(na['group']))
+        if g:
+            centre = (g['x'], g['y'])
+    else:
+        # an explicit arc between nodes of different groups: the export gives the arc's centre
+        for p, q in ((na, b), (nb, a)):
+            for c in p.get('connections', []) or []:
+                if int(c.get('to', -1)) == q and c.get('orbit') and 'orbitX' in c:
+                    centre = (c['orbitX'], c['orbitY'])
+    if centre:
+        r1 = math.hypot(na['x'] - centre[0], na['y'] - centre[1])
+        r2 = math.hypot(nb['x'] - centre[0], nb['y'] - centre[1])
+        if r1 > 1 and abs(r1 - r2) < 0.05 * r1:
+            a1 = math.atan2(na['y'] - centre[1], na['x'] - centre[0])
+            a2 = math.atan2(nb['y'] - centre[1], nb['x'] - centre[0])
             d = (a2 - a1) % (2 * math.pi)
             sweep = 1 if d <= math.pi else 0
-            return 'M%.1f %.1fA%.1f %.1f 0 0 %d %.1f %.1f' % (x1, y1, r, r, sweep, x2, y2)
-        except Exception:
-            pass
+            return 'M%.1f %.1fA%.1f %.1f 0 0 %d %.1f %.1f' % (x1, y1, r1 * s, r1 * s, sweep, x2, y2)
     return 'M%.1f %.1fL%.1f %.1f' % (x1, y1, x2, y2)
 
 

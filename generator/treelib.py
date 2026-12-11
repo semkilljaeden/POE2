@@ -1,31 +1,55 @@
-import json, math, os
-TREE = os.path.join(os.environ.get("POB2_SRC") or os.path.expanduser("~/.cache/poe2brain/pob2/PathOfBuilding-PoE2/src"), "TreeData/0_5/tree.json")
+# -*- coding: utf-8 -*-
+"""Loads GGG's official passive-tree export (grindinggear/poe2-skilltree-export, tag 1.0.0, data.json)
+and normalises it to the shape the rest of the generator expects."""
+import json, os, re
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSION = '1.0.0'
+TREE = os.environ.get("POE2_TREE_JSON") or os.path.join(REPO, "treedata", "1_0", "data.json")
+
+
+def clean(s):
+    """'[Hit|Hits]' -> 'Hits', '[Strength]' -> 'Strength'."""
+    s = re.sub(r'\[([^\]|]*)\|([^\]]*)\]', r'\2', s or '')
+    return re.sub(r'\[([^\]]*)\]', r'\1', s).strip()
+
+
 def load():
     t = json.load(open(TREE, encoding='utf-8'))
-    radii = t['constants']['orbitRadii']
-    angles = t['constants']['orbitAnglesByOrbit']
-    groups = t['groups']
+    asc = {}
+    for c in t['classes']:
+        for a in c.get('ascendancies', []):
+            asc[a['id']] = a.get('name') or a['id']
     nodes = {}
-    for nid, n in t['nodes'].items():
-        g = n.get('group')
-        if g is None: continue
-        grp = groups[g-1] if g-1 < len(groups) else None
-        if not grp: continue
-        o = n.get('orbit', 0); oi = n.get('orbitIndex', 0)
-        try:
-            ang = angles[o][oi]
-        except Exception:
-            ang = 0
-        r = radii[o] if o < len(radii) else 0
-        n['x'] = grp['x'] + r*math.sin(ang)
-        n['y'] = grp['y'] - r*math.cos(ang)
-        n['id'] = int(nid)
-        nodes[int(nid)] = n
-    # adjacency
-    adj = {i:set() for i in nodes}
+    for k, n in t['nodes'].items():
+        if k == 'root':
+            continue
+        i = int(k)
+        m = dict(n)
+        m['stringId'] = n.get('id')
+        m['id'] = i
+        m['name'] = clean(n.get('name'))
+        lines = []
+        for s in n.get('stats', []):
+            for ln in clean(s).split('\n'):
+                ln = ln.strip().lstrip('•').strip()
+                if ln:
+                    lines.append(ln)
+        m['stats'] = lines
+        m['isAttribute'] = bool(n.get('isGenericAttribute'))
+        if n.get('ascendancyId'):
+            m['ascendancyId'] = n['ascendancyId']
+            m['ascendancyName'] = asc.get(n['ascendancyId'], n['ascendancyId'])
+        if n.get('classStartIndex') is not None:
+            m['classesStart'] = n['classStartIndex']
+        nodes[i] = m
+    adj = {i: set() for i in nodes}
     for i, n in nodes.items():
-        for c in n.get('connections', []):
-            j = c['id']
+        for j in list(n.get('out', [])) + list(n.get('in', [])):
+            if j == 'root':
+                continue
+            j = int(j)
             if j in nodes:
                 adj[i].add(j); adj[j].add(i)
+    t['ascendancyNames'] = asc
     return t, nodes, adj

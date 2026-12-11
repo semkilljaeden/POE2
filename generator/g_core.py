@@ -4,11 +4,18 @@ import sqlite3, json, re, html, sys, os
 
 S = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, S)
-from treelib import load
+from treelib import load, REPO
 
-DB = os.environ.get("POE2BRAIN_DB") or os.path.expanduser("~/src/poe2brain/data/poe2_0.5.5.sqlite")
+# poe2brain's game database for patch 1.0.0. After `poe2 update` it is data/poe2.sqlite in the poe2brain checkout;
+# until then a copy taken from poe2brain's repository sits in treedata/1_0/ (see CLAUDE.md).
+PATCH = '1.0.0'
+_DB_CANDIDATES = [os.environ.get("POE2BRAIN_DB"), os.path.expanduser("~/src/poe2brain/data/poe2.sqlite"),
+                  os.path.join(REPO, "treedata", "1_0", "poe2_1.0.sqlite")]
+DB = [d for d in _DB_CANDIDATES if d and os.path.exists(d)][0]
 con = sqlite3.connect(DB)
 ICONS = json.load(open(os.path.join(S, 'icons.json'), encoding='utf-8'))
+_patch = con.execute("select value from meta where key='patch'").fetchone()
+assert _patch and _patch[0] == PATCH, ('database is not patch ' + PATCH, DB, _patch)
 TREE, NODES, ADJ = load()
 
 PRI = ['skill', 'passive', 'ascendancy', 'unique', 'base_item', 'class', 'currency']
@@ -96,44 +103,52 @@ SMALL_ZH = {
     "Daze Magnitude": "目眩效果", "Damage and Criticals vs Dazed Enemies": "对目眩敌人",
     "Freeze Buildup and Cold Damage": "冰冻累积与冰伤", "Lightning and Cold Damage": "闪电与冰伤",
     "Attack Damage and Speed": "攻击伤害与攻速", "Skill Speed": "技能速度", "Life Flasks": "生命药剂",
+    # 1.0: the export names node 64462 "Poison Damage" although its stat is attack damage
+    "Poison Damage": "毒素伤害（效果是攻击伤害）", "Stun Buildup": "晕眩累积",
+    "Knockback and Stun Buildup": "击退与晕眩累积", "Melee Damage": "近战伤害", "Melee Attack Speed": "近战攻击速度",
+    "Damage vs Dazed Enemies": "对目眩敌人伤害", "Poison Duration": "中毒持续时间",
 }
+# Chinese names for notables that poe2brain's name table does not have yet (new in 1.0); taken from poe2db.tw
+# (tw page converted to simplified for the international realm, cn page for the Tencent realm)
+NOTABLE_ZH = {"Honed Blade": ("砥砺之刃", "锋芒之目")}
 # zh summary of stat lines per node id (hand-translated from the EN stat lines in tree.json)
 NODE_ZH = {
-    52980: "闪避 +8、能量护盾 +5（起步过路点）",
-    38676: "攻击伤害提高 10%", 27910: "攻击伤害提高 10%", 53938: "攻击伤害提高 10%",
-    36931: "攻击伤害提高 25%；击中 5% 几率目眩",
-    61834: "珠宝插槽（有珠宝就塞，没有也是必经之路）",
+    52980: "闪避 +8、能量护盾 +5",
+    10364: "攻击伤害提高 10%", 42857: "攻击伤害提高 10%", 7576: "攻击伤害提高 8%", 33866: "攻击伤害提高 8%",
+    49220: "技能速度提高 8%；敏捷和智慧各 +5",
     64601: "双手都空着时可以把攻击当作装备了长杖来用；这类攻击的基础物理伤害改为按技能等级给；护甲装备上每 75 点闪避 = 1% 更多攻速；每 10 点能量护盾 = +0.1% 暴击率",
-    48198: "移动速度 +4%；魔力回复提高 15%；敏捷和智慧各 +5",
+    45012: "攻击伤害提高 10%", 64462: "攻击伤害提高 10%（这个小点在树上的名字是 Poison Damage，效果是攻击伤害）",
+    53150: "命中值提高 15%；击中稀有和传奇敌人的伤害提高 50%",
+    38676: "攻击伤害提高 10%", 27910: "攻击伤害提高 10%", 53938: "攻击伤害提高 10%",
+    36931: "晕眩累积提高 15%；攻击伤害提高 25%",
     7054: "攻击范围伤害提高 6%；攻击范围提高 4%", 47009: "攻击范围伤害提高 10%", 37250: "攻击范围伤害提高 10%",
-    1420: "攻击范围伤害提高 15%；攻击范围提高 10%；击中 5% 几率目眩",
+    1420: "攻击范围伤害提高 20%；攻击范围提高 10%",
     42750: "攻击伤害提高 10%", 50635: "攻击速度提高 3%",
     25971: "攻击速度提高 4%；近期被击中过则再 +6%；力量 +10",
     37691: "攻击伤害提高 10%", 56453: "满血时攻击伤害提高 40%；低血时提高 60%",
-    45012: "攻击伤害提高 10%", 64462: "魔力偷取量提高 10%", 17589: "攻击伤害提高 10%",
-    36085: "攻击暴击率提高 10%；对稀有/传奇敌人攻击伤害提高 30%",
-    26931: "每击杀一个敌人回复 3 点生命", 7344: "击杀时回复 3% 最大生命",
+    58182: "每击杀一个敌人回复 3 点生命", 7344: "击杀时回复 3% 最大生命",
     7294: "破甲量提高 10%；物理伤害提高 6%", 39307: "物理伤害提高 10%", 37026: "破甲量提高 10%；物理伤害提高 6%",
-    65498: "破甲量提高 20%",
     27513: "获得相当于伤害 8% 的额外物理伤害；“护甲完全击破”效果提高 15%",
-    46782: "攻击伤害提高 10%", 53698: "攻击伤害提高 10%", 20916: "攻击伤害提高 24%；攻击击中 10% 几率致盲",
-    18818: "攻击速度提高 2%；攻击伤害提高 5%", 21314: "攻击伤害提高 10%",
-    50912: "任意药剂生效期间：攻击速度提高 6%、伤害提高 25%",
-    21945: "击中 5% 几率目眩", 54545: "目眩效果提高 15%", 38342: "击中 10% 几率目眩；对目眩敌人伤害提高 30%",
-    25851: "击中 5% 几率目眩", 52695: "物理伤害提高 10%",
+    25851: "晕眩累积提高 15%", 52695: "物理伤害提高 10%",
     60138: "对有异常状态的目标破甲量提高 30%；力量 +10；物理伤害提高 25%",
-    25070: "攻击范围提高 6%", 32903: "攻击范围提高 6%", 25361: "攻击范围提高 18%；暴击率降低 20%",
+    25070: "攻击范围提高 6%", 32903: "攻击范围提高 6%", 25361: "移动速度降低 3%；攻击范围提高 15%",
+    31286: "物理伤害提高 12%", 1599: "物理伤害提高 12%", 35173: "物理伤害提高 12%",
+    39881: "击退距离提高 25%；目眩效果提高 25%；物理伤害提高 25%",
+    5163: "晕眩累积提高 10%；击退距离提高 10%", 26726: "晕眩累积提高 10%；击退距离提高 10%",
+    48103: "晕眩累积提高 20%；击退距离提高 20%；物理伤害提高 20%",
+    56761: "近战伤害提高 8%", 8560: "近战伤害提高 10%", 31273: "近战伤害提高 10%",
+    17372: "近战伤害提高 25%；近战打击距离 +0.2 米",
     24656: "冲刺时闪避提高 15%、移速提高 2%", 54152: "冲刺时移速提高 3%", 43453: "冲刺时移速提高 3%",
     64050: "冲刺时移动速度提高 12%",
-    61373: "对致盲敌人的击中伤害提高 15%", 5988: "对致盲敌人的击中伤害提高 15%",
-    38459: "致盲持续时间提高 25%；对致盲敌人的击中伤害提高 25%",
-    5797: "冰霜伤害提高 8%；冰冻累积提高 8%", 22063: "冰霜伤害提高 8%；冰冻累积提高 8%",
-    64415: "击中 5% 几率目眩；对目眩敌人获得 12% 物理伤害的额外冰霜伤害",
-    19461: "冰霜伤害提高 8%；闪电伤害提高 8%",
-    56767: "击中 5% 几率目眩；对目眩敌人获得 12% 物理伤害的额外闪电伤害",
-    18970: "闪避 +8、能量护盾 +5", 11938: "魔力回复提高 10%", 39964: "魔力回复提高 10%",
-    31855: "药剂生命回复提高 10%", 37408: "生命药剂每秒获得 0.1 充能；力量 +10",
-    53150: "攻击速度提高 5%；对稀有/传奇敌人命中值提高 30%",
+    48531: "近战攻击速度提高 3%", 13987: "近战攻击速度提高 3%",
+    # not in the plan, but mentioned in the text (1.0 stats)
+    36085: "中毒持续时间提高 15%；击杀带坏死毒素（Necrotic Poison）的敌人时回复 2% 最大魔力",
+    20916: "晕眩累积提高 10%；攻击伤害提高 20%；致盲效果提高 10%",
+    38342: "对目眩敌人的伤害提高 40%",
+    38459: "致盲效果提高 25%；对致盲敌人的击中伤害提高 25%",
+    50912: "8 秒内用过药剂时攻击速度提高 6%；8 秒内用过生命药剂时伤害提高 25%",
+    48198: "移动速度 +4%；魔力回复提高 15%；敏捷和智慧各 +5",
+    7604: "命中值 +30；近战攻击速度提高 8%",
 }
 NODE_ICON_FALLBACK = {
     'attr': ICONS.get('node:44343'),
@@ -147,6 +162,8 @@ def node(nid):
             else 'attr' if n.get('isAttribute') else 'small')
     if kind in ('key', 'not'):
         i, c = zh_names(name)
+        if not i and not c and name in NOTABLE_ZH:
+            i, c = NOTABLE_ZH[name]
         if not i and not c:
             MISSING.append('node:' + name)
     else:
@@ -158,7 +175,7 @@ def node(nid):
     if not icon:
         p = n.get('icon')
         if p:
-            icon = "https://cdn.poe2db.tw/image/" + p.replace('.dds', '') + '.webp'
+            icon = "https://cdn.poe2db.tw/image/" + re.sub(r'[.](dds|png)$', '', p) + '.webp'
     if kind == 'attr':
         zhs = "+5 任意属性（力量/敏捷/智慧自选）"
     else:
@@ -166,6 +183,12 @@ def node(nid):
         if zhs is None:
             MISSING.append('nodezh:%d %s' % (nid, name))
             zhs = ''
+        else:
+            # guard against a stale summary: every number in the game's stat lines must appear in the Chinese text
+            want = re.findall(r'[0-9]+(?:[.][0-9]+)?', ' '.join(n.get('stats', [])))
+            have = re.findall(r'[0-9]+(?:[.][0-9]+)?', zhs)
+            if sorted(set(want)) != sorted(set(want) & set(have)):
+                MISSING.append('nodezh-numbers:%d %s %s' % (nid, name, n.get('stats')))
     return dict(id=nid, en=name, kind=kind, i=i or c, c=c or i, icon=icon, zh=zhs, stats=n.get('stats', []),
                 x=n['x'], y=n['y'])
 

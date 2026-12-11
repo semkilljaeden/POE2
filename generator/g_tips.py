@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Hover intros for skill / spirit / support gems.
 
-The Chinese text is my own short summary of each gem's description in poe2brain (patch 0.5.5);
+The Chinese text is my own short summary of each gem's description in poe2brain (written for 0.5.5, revised for 1.0.0);
 tier, colour and attribute come straight from the same database."""
 import json
 from g_core import REG, con, esc, _names_html
@@ -60,22 +60,22 @@ DESC = {
     'Cold Attunement': '辅助伤害技能：获得额外冰霜伤害，但火焰和闪电伤害降低。',
     'Fire Attunement': '辅助伤害技能：获得额外火焰伤害，但冰霜和闪电伤害降低。',
     'Longshot I': '辅助攻击技能：离目标越远，伤害越高。',
-    'Cooldown Recovery I': '辅助有冷却的技能：冷却恢复更快。',
+    'Cooldown Recovery I': '辅助有冷却的技能：冷却恢复速度提高 30%（1.0 从 25% 上调）。',
     'Ancestral Call I': '辅助你自己使用的打击（Strike）技能：每隔几秒获得一次强力的先祖强化。不能辅助引导技能。',
     'Prolonged Duration II': '辅助有持续时间的技能：持续时间变长。',
     'Rapid Attacks I': '辅助攻击技能：攻击速度更快。',
-    'Rapid Attacks II': '辅助攻击技能：攻击速度更快（比 I 更快）。',
-    'Tireless': '辅助战吼：被这个战吼强化的攻击，有几率不消耗强化次数。',
-    'Raging Cry': '辅助战吼：使用时按范围内怪物的强度获得怒气（Rage）。',
+    'Rapid Attacks II': '辅助攻击技能：攻击速度提高 20%（1.0 从 25% 下调）。',
+    'Tireless': '辅助战吼（1.0 起也能辅助其他“强化之后若干次技能”的技能）：被它强化的攻击，有几率不消耗强化次数。',
+    'Raging Cry': '辅助战吼：使用时按范围内怪物的强度获得怒气（Rage）。1.0 起和 Enraged Warcry 算同一个系列，两者不能插在同一个技能上。',
     'Urgent Totems I': '辅助图腾技能：放置图腾的速度大幅加快。',
     'Mark of Siphoning': '辅助印记技能：你用攻击击中被标记的敌人时偷取魔力。',
-    'Mark for Death': '辅助印记技能：被标记的敌人受到物理伤害时护甲会被击破。',
-    'Brutality II': '辅助伤害技能：提高物理伤害，代价是其他伤害类型。',
+    'Mark for Death': '辅助印记技能：被你标记的敌人受到的破甲量提高 30%（1.0 改的；之前是物理伤害直接击破护甲）。',
+    'Brutality II': '辅助伤害技能：获得相当于伤害 30% 的额外物理伤害，元素伤害总降 50%（1.0 改的）。',
     'Enraged Warcry I': '辅助战吼：消耗怒气来跳过冷却。',
     'Close Combat I': '辅助攻击技能：离敌人越近，伤害越高。',
     'Freeze': '辅助能击中敌人的技能：更容易把敌人冰冻。',
     'Fortress I': '辅助造直线墙的技能：墙改为围成一圈，但击中伤害降低。',
-    'Potent Exposure': '辅助会施加曝露（Exposure）的技能：提高曝露的效果。',
+    'Potent Exposure': '辅助会施加曝露（Exposure）的技能：曝露效果提高 30%（1.0 从 20% 上调）。',
 }
 
 
