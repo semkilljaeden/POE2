@@ -253,7 +253,7 @@ html_body = html_body.replace('</svg><figcaption>', '</svg></div><figcaption>')
 TOC_SHORT = {'s7': '28 级转型与搭配'}
 toc = ''.join('<a href="#%s">%s</a>' % (sid, TOC_SHORT.get(sid, t)) for sid, t, _ in SECTIONS)
 opts = ''.join('<option value="%d">%d 级</option>' % (i, i) for i in range(1, 55))
-today = datetime.date(2026, 12, 6).isoformat()
+today = datetime.date(2026, 12, 12).isoformat()   # date of the 1.0.0 rework; first written 2026-12-06
 doc = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
        '<meta name="referrer" content="no-referrer"><title>武圣开荒：冰川之刺 28 级转盾墙（PoE2 1.0）</title><style>' + CSS + '</style></head>'
        '<body class="n-both"><header class="top"><div class="wrap"><div class="eyebrow">Path of Exile 2 · 版本 1.0.0 · 整理于 ' + today + '</div>'
